@@ -1,75 +1,113 @@
-export const forms = {};
-export const applyLeaveFields: FormFieldType[] = [
+import { indiaStates } from './india';
+
+export const studentAdmissionFields: FormFieldType[] = [
     {
-        type: 'select',
-        name: 'leave_type',
-        label: 'Leave Type',
-        option: [
-            { value: 'paid', label: 'Paid Leave' },
-            { value: 'casual', label: 'Casual Leave' },
-            { value: 'compensatory', label: 'Compensatory Leave' }
-        ],
+        type: 'text',
+        name: 'name',
+        label: 'Student Name',
         validation: {
-            required: 'Leave Type is required',
+            required: 'Name is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'fatherName',
+        label: 'Father Name',
+        validation: {
+            required: 'Father Name is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'motherName',
+        label: 'Mother Name',
+        validation: {
+            required: 'Mother Name is required',
         }
     },
     {
         type: 'date',
-        name: 'date',
-        label: 'Select date range',
+        name: 'dob',
+        label: 'Date of Birth',
         validation: {
-            required: 'Date is required'
+            required: 'Date of birth is required'
         }
     },
     {
         type: 'select',
-        name: 'start_date_session',
-        label: 'Start date session',
+        name: 'gender',
+        label: 'Gender',
         option: [
-            { value: 'first half', label: 'First Half' },
-            { value: 'second half', label: 'Second Half' }
+            { value: 'male', label: 'Male' },
+            { value: 'female', label: 'Female' },
+            { value: 'other', label: 'Other' }
         ],
         validation: {
-            required: 'Start date session is required'
-        }
+            required: 'Gender is required'
+        },
     },
     {
         type: 'select',
-        name: 'end_date_session',
-        label: 'End date session',
+        name: 'qualification',
+        label: 'Qualification',
         option: [
-            { value: 'first half', label: 'First Half' },
-            { value: 'second half', label: 'Second Half' }
+            { value: '10th', label: '10th' },
+            { value: '12th', label: '12th' },
+            { value: 'Graduation', label: 'Graduation' },
+            { value: 'Post Graduation', label: 'Post Graduation' }
         ],
         validation: {
-            required: 'End Date session is required'
-        }
+            required: 'Qualification is required'
+        },
+    },
+    {
+        type: 'select',
+        name: 'state',
+        label: 'State',
+        option: indiaStates,
+        validation: {
+            required: 'State is required'
+        },
+    },
+    {
+        type: 'select',
+        name: 'district',
+        label: 'District',
+        option: [],
+        validation: {
+            required: 'District is required'
+        },
     },
     {
         type: 'textarea',
-        name: 'leave_note',
-        label: 'Reason For Leave',
+        name: 'address',
+        label: 'Address',
         validation: {
-
+            required: 'Address is required'
         }
     },
-];
-
-export const studentAdmissionFields: FormFieldType[] = [
-    // {
-    //     type: 'file',
-    //     name: 'image',
-    //     label: 'Image',
-    //     validation: {
-    //         required: 'Image is required'
-    //     }
-    // },
     {
         type: 'text',
-        name: 'name',
-        label: 'Name',
+        name: 'phone',
+        label: 'Phone',
         validation: {
-            required: 'Name is required',
+            required: 'Phone is required',
+            pattern: {
+                value: /^[0-9]{10,}$/,
+                message: 'Invalid phone number'
+            }
+        }
+    },
+    {
+        type: 'text',
+        name: 'pincode',
+        label: 'Pincode',
+        validation: {
+            required: 'Pincode is required',
+            pattern: {
+                value: /^[0-9]{6,6}$/,
+                message: 'Invalid pincode'
+            }
         }
     },
     {
@@ -84,53 +122,12 @@ export const studentAdmissionFields: FormFieldType[] = [
             }
         }
     },
-    {
-        type: 'text',
-        name: 'phone',
-        label: 'Phone',
-        validation: {
-            required: 'Phone is required',
-            pattern: {
-                value: /^[0-9]{10}$/,
-                message: 'Invalid phone number'
-            }
-        }
-    },
-    {
-        type: 'select',
-        name: 'course',
-        label: 'Course',
-        option: [
-            { value: 'bca', label: 'BCA' },
-            { value: 'bba', label: 'BBA' },
-            { value: 'bcom', label: 'BCom' }
-        ],
-        validation: {
-            required: 'Course is required'
-        },
-    },
-    {
-        type: 'select',
-        name: 'semester',
-        label: 'Semester',
-        option: [
-            { value: '1', label: '1' },
-            { value: '2', label: '2' },
-            { value: '3', label: '3' },
-            { value: '4', label: '4' },
-            { value: '5', label: '5' },
-            { value: '6', label: '6' },
-        ],
-        validation: {
-            required: 'Semester is required'
-        },
-    },
-    {
-        type: 'date',
-        name: 'dob',
-        label: 'Date of Birth',
-        validation: {
-            required: 'Date of birth is required'
-        }
-    },
+    // {
+    //     type: 'file',
+    //     name: 'image',
+    //     label: 'Image',
+    //     validation: {
+    //         required: 'Image is required'
+    //     }
+    // },
 ];

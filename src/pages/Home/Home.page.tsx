@@ -8,7 +8,10 @@ const HomePage = () => {
   return (
     <Box>
       <Typography variant="h6">Welcome to the Home Page</Typography>
-      <Stack id="sevrices">
+      <Stack direction="row" gap={2} height="100">
+        ad
+      </Stack>
+      {/* <Stack id="sevrices">
         <Typography variant="h6">Services we deal in Page</Typography>
         <Stack justifyContent="center" width="100%" flexWrap="wrap" direction="row" gap={1}>
           {
@@ -17,10 +20,7 @@ const HomePage = () => {
             ))
           }
         </Stack>
-      </Stack>
-      <Stack id="aboutus">
-        <Typography variant="h6">About Us</Typography>
-      </Stack>
+      </Stack> */}
     </Box>
   );
 };

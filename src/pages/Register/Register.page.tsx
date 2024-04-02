@@ -1,4 +1,4 @@
-import { Box, Button, Stack, TextField } from '@mui/material';
+import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FormComponent } from 'src/components';
@@ -38,6 +38,7 @@ const HomePage = () => {
 
       const data = {
         ...formdata,
+        formType: location?.state?.id,
         image: path
       };
 
@@ -60,6 +61,7 @@ const HomePage = () => {
     <Box>
       Register Page
       <br />
+      <Typography variant="h5">{location?.state?.message}</Typography>
       <input type="file" onChange={handleImageChange} />
       <FormComponent fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} />
     </Box>

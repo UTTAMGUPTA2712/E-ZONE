@@ -19,7 +19,7 @@ const GetCardIcon = (serviceType: string) => {
 };
 
 export const ServiceCard = (props: any) => {
-    const { serviceType, name, description, backgroundColor, hoverColor, navigationPath } = props;
+    const { id, serviceType, name, description, backgroundColor, hoverColor, navigationPath } = props;
 
     const navigate = useNavigate();
 
@@ -35,7 +35,7 @@ export const ServiceCard = (props: any) => {
             <Box className={styles.card_body}>
                 {description}
             </Box>
-            <Box component="span" onClick={() => navigate(`/${navigationPath || 'about'}`, { state: { message: name } })} sx={{ color: 'rgba(0,0,0,0.3)' }}>
+            <Box component="span" onClick={() => navigate(`/${navigationPath || 'about'}`, { state: { message: name, id } })} sx={{ color: 'rgba(0,0,0,0.3)' }}>
                 Check Out
                 <ArrowRightAlt />
             </Box>
