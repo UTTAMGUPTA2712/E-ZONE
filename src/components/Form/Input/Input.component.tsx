@@ -1,10 +1,11 @@
 'use client';
 
-import { TextField } from '@mui/material';
-import { forwardRef, Fragment } from 'react';
+import { FormControl, FormHelperText, IconButton, InputAdornment, InputLabel, OutlinedInput, TextField } from '@mui/material';
+import { forwardRef, Fragment, useState } from 'react';
 import { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 
 import './Input.styles.scss';
+import { VisibilityOff, Visibility } from '@mui/icons-material';
 
 interface InputComponentType {
   label: string,
@@ -18,19 +19,46 @@ interface InputComponentType {
 const InputComponent = forwardRef((props: InputComponentType) => {
   const { name, disabled = false, label, error, register, inputType } = props;
 
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+  };
+
   return (
     <Fragment key={label}>
-      <TextField
-        id={name}
-        {...(inputType !== 'date' ? { label } : {})}
-        {...(inputType === 'textarea' ? { multiline: true, rows: 4 } : {})}
-        type={inputType}
-        error={!!error}
-        disabled={disabled}
-        fullWidth
-        helperText={error?.message}
-        {...register}
-      />
+      <FormControl fullWidth variant="outlined">
+        <InputLabel error={Boolean(error)} htmlFor="input-field">{label}</InputLabel>
+        <OutlinedInput
+          id="input-field"
+          error={Boolean(error)}
+          disabled={disabled}
+          {...(inputType === 'password') ? {
+            type: showPassword ? 'text' : 'password',
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="toggle password visibility"
+                  onClick={handleClickShowPassword}
+                  onMouseDown={handleMouseDownPassword}
+                  edge="end"
+                >
+                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                </IconButton>
+              </InputAdornment>
+            )
+          }
+            : {
+              type: inputType
+            }}
+          {...(inputType !== 'date' ? { label } : {})}
+          {...register}
+          fullWidth
+        />
+        <FormHelperText error={Boolean(error)}>{error?.message}</FormHelperText>
+      </FormControl>
     </Fragment>
   );
 });

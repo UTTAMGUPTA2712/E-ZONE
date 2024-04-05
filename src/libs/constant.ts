@@ -1,9 +1,11 @@
 export const database = {
     user: 'user',
     index: 'index',
-    form: 'form',
+    register: 'register',
+    course: 'course',
 };
 
 export const indexDbKeys = {
-    form: 'formIndex',
+    register: 'registerIndex',
+    course: 'courseIndex',
 };

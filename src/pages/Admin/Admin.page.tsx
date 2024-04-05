@@ -1,29 +1,84 @@
-import { Box } from '@mui/material';
-import { Fragment, useEffect, useState } from 'react';
-import { FormCardComponent } from 'src/components';
-import { database } from 'src/libs';
-import { GetDocuments } from 'src/utils';
+import { Add, AddCard, List, Refresh, Style, Visibility } from '@mui/icons-material';
+import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { FormComponent, Modal, View } from 'src/components';
+import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
+import { courseFields } from 'src/libs';
+import { AddCourse, GetCourse, setCardType } from 'src/store';
+
+import './Admin.styles.scss';
 
 const HomePage = () => {
-  const [users, setUsers] = useState<any>([]);
-
+  const services = useAppSelector((state) => state.courses.courses);
+  const formRef = useRef<FormHandle | null>(null);
+  const dispatch = useAppDispatch();
+  const view = useAppSelector((state) => state.app.cardType);
+  const navigate = useNavigate();
+  const [formData, setformData] = useState({});
+  const [loading, setLoading] = useState(false);
+  const showNotification = useNotification();
   const getData = async () => {
-    const { result, error } = await GetDocuments(database.form, null, 10);
-    setUsers(result || []);
+    setLoading(true);
+    await dispatch(GetCourse());
+    setLoading(false);
   };
 
-  useEffect(() => {
-    getData();
-  }, []);
+  const ToggleView = () => {
+    dispatch(setCardType(view === 'card' ? 'list' : 'card'));
+  };
+
+  const handleForm = async () => {
+    setLoading(true);
+    try {
+      const res = formRef.current?.submitForm() as { [key: string]: string } | undefined;
+      const data = {
+        uuid: res?.name?.split(' ')?.map((word) => word[0]?.toUpperCase())?.join(''),
+        name: res?.name,
+        description: res?.description
+      };
+      await dispatch(AddCourse(data));
+      setformData({});
+      showNotification('Course added successfully!', 'success');
+      setLoading(false);
+      return true;
+    } catch (error) {
+      setLoading(false);
+      return false;
+    }
+  };
 
   return (
-    <Box>
-      Admin Page
-      {users.map((user: any) => (
-        <Fragment key={user.userId}>
-          <FormCardComponent data={user} image={user.image} />
-        </Fragment>
-      ))}
+    <Box sx={{ padding: '30px' }}>
+      <Stack direction="row" alignItems="center">
+        <Box sx={{ flex: 1 }}>
+          <Typography variant="h4">Courses</Typography>
+        </Box>
+        <Box>
+          <IconButton onClick={ToggleView}>
+            {view === 'card' ? <Style titleAccess="Toggle Card View" /> : <List titleAccess="Toggle List View" />}
+          </IconButton>
+          <IconButton onClick={getData}>
+            <Refresh titleAccess="Refresh Data" />
+          </IconButton>
+          <Modal title="Add New Course" buttonType="icon" onConfirm={handleForm} onCancel={() => setformData({})}>
+            <FormComponent sx={{ gap: 2, minWidth: '500px' }} fields={courseFields} formData={formData} setformData={setformData} showButton={false} ref={formRef} />
+          </Modal>
+        </Box>
+      </Stack>
+      <Box className={`${view}-view`}>
+        {services.map((service) => {
+          const actionButtons = [
+            { text: 'View students', onClick: () => { navigate('/students', { state: { id: service.id, message: service.name } }); }, icon: <Visibility /> },
+            { text: 'Add Students', onClick: () => { navigate('/register', { state: { id: service.id, message: service.name } }); }, icon: <Add /> }
+          ];
+          return (
+            <Fragment key={service.id}>
+              <View type={view} title={service.name} description={service.description} actionButtons={actionButtons} />
+            </Fragment>
+          );
+        })}
+      </Box>
     </Box>
   );
 };

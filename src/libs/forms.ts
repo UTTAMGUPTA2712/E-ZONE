@@ -1,5 +1,47 @@
 import { indiaStates } from './india';
 
+export const loginFormFields: FormFieldType[] = [
+    {
+        type: 'text',
+        name: 'email',
+        label: 'Email',
+        validation: {
+            required: 'Email is required',
+            pattern: {
+                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/,
+                message: 'Invalid email address'
+            }
+        }
+    },
+    {
+        type: 'password',
+        name: 'password',
+        label: 'Password',
+        validation: {
+            required: 'Password is required'
+        }
+    }
+];
+
+export const courseFields: FormFieldType[] = [
+    {
+        type: 'text',
+        name: 'name',
+        label: 'Course Name',
+        validation: {
+            required: 'Course Name is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'description',
+        label: 'Description',
+        validation: {
+            required: 'Description is required',
+        }
+    }
+];
+
 export const studentAdmissionFields: FormFieldType[] = [
     {
         type: 'text',

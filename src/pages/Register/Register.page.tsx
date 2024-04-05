@@ -6,7 +6,9 @@ import { useNotification } from 'src/hooks';
 import { database, studentAdmissionFields } from 'src/libs';
 import { SaveFile, SetDocument } from 'src/utils';
 
-const HomePage = () => {
+import './Register.styles.scss';
+
+const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const [image, setImage] = useState<File | undefined>(undefined);
   const [form, setform] = useState({});
@@ -42,7 +44,7 @@ const HomePage = () => {
         image: path
       };
 
-      const { error } = await SetDocument(database.form as IndexDbKeysType, data);
+      const { error } = await SetDocument(database.register as IndexDbKeysType, data);
 
       if (error) {
         throw new Error('Failed to add data!');
@@ -59,13 +61,11 @@ const HomePage = () => {
 
   return (
     <Box>
-      Register Page
-      <br />
       <Typography variant="h5">{location?.state?.message}</Typography>
       <input type="file" onChange={handleImageChange} />
-      <FormComponent fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} />
+      <FormComponent className="form-wrapper" sx={{ maxWidth: '400px', margin: '30px', }} fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} />
     </Box>
   );
 };
 
-export default HomePage;
+export default RegisterPage;

@@ -1,8 +1,16 @@
 import { useEffect } from 'react';
 import NProgress from 'nprogress';
-import { Box, CircularProgress } from '@mui/material';
+// import { Box, CircularProgress } from '@mui/material';
 
-export function Loader() {
+import './Loader.styles.scss';
+import { Box } from '@mui/material';
+
+interface LoaderProps {
+  type?: 'fullpage-loader' | 'normal-loader'
+}
+
+export function Loader(porps: LoaderProps) {
+  const { type = 'fullpage-loader' } = porps;
   useEffect(() => {
     NProgress.start();
 
@@ -11,19 +19,24 @@ export function Loader() {
     };
   }, []);
   return (
-    <Box
-      sx={{
-        position: 'fixed',
-        left: 0,
-        top: 0,
-        width: '100%',
-        height: '100%'
-      }}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-    >
-      <CircularProgress size={32} disableShrink thickness={3} />
+    <Box className={type}>
+      <div className="loader">
+        <svg viewBox="0 0 80 80">
+          <circle r="32" cy="40" cx="40" id="test" />
+        </svg>
+      </div>
+
+      <div className="loader triangle">
+        <svg viewBox="0 0 86 80">
+          <polygon points="43 8 79 72 7 72" />
+        </svg>
+      </div>
+
+      <div className="loader">
+        <svg viewBox="0 0 80 80">
+          <rect height="64" width="64" y="8" x="8" />
+        </svg>
+      </div>
     </Box>
   );
 }

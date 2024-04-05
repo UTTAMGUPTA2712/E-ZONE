@@ -1,7 +1,7 @@
 import { db } from 'src/config';
 import { collectionGroup, getDocs, query, startAfter, limit } from 'firebase/firestore';
 
-export const GetDocuments = async (database: string, lastVisibleDoc?: unknown, pageSize = 1) => {
+export const GetDocuments = async (database: string, lastVisibleDoc?: unknown, pageSize?: number) => {
     const colRef = collectionGroup(db, database);
 
     let result = null;
@@ -9,10 +9,12 @@ export const GetDocuments = async (database: string, lastVisibleDoc?: unknown, p
 
     try {
         let q = query(colRef);
-        if (lastVisibleDoc) {
-            q = query(q, startAfter(lastVisibleDoc), limit(pageSize));
-        } else {
-            q = query(q, limit(pageSize));
+        if (pageSize) {
+            if (lastVisibleDoc) {
+                q = query(q, startAfter(lastVisibleDoc), limit(pageSize));
+            } else {
+                q = query(q, limit(pageSize));
+            }
         }
 
         const querySnapshot = await getDocs(q);

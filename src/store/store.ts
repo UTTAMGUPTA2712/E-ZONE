@@ -4,6 +4,9 @@ import storage from 'redux-persist/lib/storage';
 import { persistReducer } from 'redux-persist';
 
 import authReducer from './auth/auth.slice';
+import coursesReducer from './courses/course.slice';
+import appReducer from './app/app.slice';
+import registerReducer from './register/register.slice';
 
 const configDetail = {
   key: 'root',
@@ -13,7 +16,9 @@ const configDetail = {
 
 const rootReducer = combineReducers({
   auth: authReducer,
-
+  courses: coursesReducer,
+  app: appReducer,
+  register: registerReducer,
 });
 
 const persistReduce = persistReducer(configDetail, rootReducer);

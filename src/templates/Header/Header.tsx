@@ -1,8 +1,8 @@
 /* eslint-disable react/jsx-indent-props */
 /* eslint-disable react/jsx-indent */
-import { AppBar, Avatar, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
+import { AppBar, Avatar, Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { AdminPanelSettings, Google, KeyboardArrowDown, KeyboardArrowUp, Logout, School } from '@mui/icons-material';
+import { AdminPanelSettings, Google, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School } from '@mui/icons-material';
 import { GoogleLogin } from 'src/utils';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { logout, logUser } from 'src/store';
@@ -23,15 +23,6 @@ export const Header = () => {
     };
 
     const navigate = useNavigate();
-    const handleLogin = async () => {
-        try {
-            const data = await GoogleLogin();
-            dispatch(logUser(data));
-            if (data) showNotification('Login Successful', 'success');
-        } catch (error) {
-            showNotification('Login Failed', 'error');
-        }
-    };
 
     return (
         <AppBar position="sticky">
@@ -41,9 +32,12 @@ export const Header = () => {
                     ACADEMY */}
                     profile
                 </Typography>
+                <IconButton onClick={() => navigate('/about')}>
+                    <Info titleAccess="About Us" fontSize="large" sx={{ color: 'white' }} />
+                </IconButton>
                 {user?.title === process.env.REACT_APP_ADMIN_KEY && (
                     <IconButton onClick={() => navigate('/admin')}>
-                        <AdminPanelSettings sx={{ color: 'white' }} />
+                        <AdminPanelSettings titleAccess="Admin Panel" fontSize="large" sx={{ color: 'white' }} />
                     </IconButton>
                 )}
                 {
@@ -58,7 +52,7 @@ export const Header = () => {
                                     sx={{ cursor: 'pointer' }}
                                     onClick={handleMenu}
                                 >
-                                    <Avatar alt={user.name} src={user.photo}>{user.name?.[0].toUpperCase()}</Avatar>
+                                    <Avatar sx={{ width: '30px', height: '30px' }} alt={user.name} src={user.photo}>{user.name?.[0].toUpperCase()}</Avatar>
                                     {anchorEl
                                         ? <KeyboardArrowUp fontSize="small" />
                                         : <KeyboardArrowDown fontSize="small" />}
@@ -73,7 +67,7 @@ export const Header = () => {
                                     transformOrigin={{ vertical: 'top', horizontal: 'right' }}
                                 >
                                     <Stack direction="row" alignItems="center" gap="10px" sx={{ padding: '8px 12px', mb: 1 }}>
-                                        <Avatar alt={user.name} src={user.photo}>{user.name?.[0].toUpperCase()}</Avatar>
+                                        <Avatar sx={{ width: '30px', height: '30px' }} alt={user.name} src={user.photo}>{user.name?.[0].toUpperCase()}</Avatar>
                                         <Typography className="ellipsisText" variant="body2">
                                             {user?.name ?? user?.email}
                                         </Typography>
@@ -89,9 +83,9 @@ export const Header = () => {
                             </>
                         )
                         : (
-                            <IconButton onClick={handleLogin}>
-                                <Google sx={{ color: 'white' }} />
-                            </IconButton>
+                            <Button variant="contained" onClick={() => navigate('/login')}>
+                                Login
+                            </Button>
                         )
                 }
             </Toolbar>
