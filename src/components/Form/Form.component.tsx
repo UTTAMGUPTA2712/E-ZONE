@@ -22,7 +22,7 @@ interface FormComponentType {
 
 export const FormComponent = forwardRef((props: FormComponentType, ref) => {
   const { fields, className, sx, formData, buttonFullwidth = false, setformData, addValidation, showButton = true, buttonText = 'Submit' } = props;
-  const { register, watch, control, getValues, handleSubmit, formState } = useForm({ defaultValues: formData });
+  const { register, watch, control, getValues, handleSubmit, formState, reset } = useForm({ defaultValues: formData });
   const { errors, isValid, isSubmitting } = formState;
 
   useImperativeHandle(ref, () => ({
@@ -30,6 +30,10 @@ export const FormComponent = forwardRef((props: FormComponentType, ref) => {
       const submit = handleSubmit(onSubmit);
       submit();
       if (!isValid) throw new Error('Form is not valid');
+      return getValues();
+    },
+    resetForm() {
+      reset();
       return getValues();
     }
   }));
@@ -56,7 +60,7 @@ export const FormComponent = forwardRef((props: FormComponentType, ref) => {
                 </Fragment>
               );
             }
-            case 'file': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { ...field.validation })} /></Fragment>;
+            // case 'file': return <Fragment key={field.name}><FileInput shape="circular" multiple={false} /></Fragment>;
             default: return null;
           }
         })

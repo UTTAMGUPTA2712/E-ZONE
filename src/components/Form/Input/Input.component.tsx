@@ -30,11 +30,15 @@ const InputComponent = forwardRef((props: InputComponentType) => {
   return (
     <Fragment key={label}>
       <FormControl fullWidth variant="outlined">
-        <InputLabel error={Boolean(error)} htmlFor="input-field">{label}</InputLabel>
+        <InputLabel error={Boolean(error)} htmlFor={`input-field-${name}`}>{label}</InputLabel>
         <OutlinedInput
-          id="input-field"
+          id={`input-field-${name}`}
           error={Boolean(error)}
           disabled={disabled}
+          value={register.value || ''}
+          inputProps={{
+            shrink: true,
+          }}
           {...(inputType === 'password') ? {
             type: showPassword ? 'text' : 'password',
             endAdornment: (
@@ -50,11 +54,13 @@ const InputComponent = forwardRef((props: InputComponentType) => {
               </InputAdornment>
             )
           }
-            : {
-              type: inputType
-            }}
-          {...(inputType !== 'date' ? { label } : {})}
+          : {
+            type: inputType
+          }}
           {...register}
+          label={label}
+          // {...(inputType !== 'date' ? { label } : {})}
+          name={name}
           fullWidth
         />
         <FormHelperText error={Boolean(error)}>{error?.message}</FormHelperText>

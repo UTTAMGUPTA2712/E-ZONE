@@ -3,5 +3,10 @@
     flex-wrap: wrap;
     justify-content: flex-start;
     margin-top: 20px;
-    gap: 20px;
+    // gap: 20px;
+}
+
+.list-view{
+    display: flex;
+    flex-direction: column;
 }

@@ -1,6 +1,8 @@
 import { ExpandLess, ExpandMore, StarBorder } from '@mui/icons-material';
-import { Card, CardActionArea, CardMedia, CardContent, Typography, Avatar, ListItem, ListItemAvatar, ListItemText, Button, ListItemButton, Collapse, List, ListItemIcon, CardActions } from '@mui/material';
+import { Card, CardActionArea, CardMedia, CardContent, Typography, Avatar, ListItem, ListItemAvatar, ListItemText, Button, ListItemButton, Collapse, List, ListItemIcon, CardActions, Paper } from '@mui/material';
 import React, { useState } from 'react';
+
+import './View.styles.scss';
 
 interface actionButton {
   text: string;
@@ -25,7 +27,7 @@ export const View = (props: ViewProps) => {
 
   switch (type) {
     case 'card': return (
-      <Card sx={{ width: '100%', maxWidth: '400px', bgcolor: 'grey' }}>
+      <Card elevation={4} className="card-component">
         <CardContent>
           <Typography gutterBottom variant="h5" component="div">
             {title}
@@ -36,7 +38,7 @@ export const View = (props: ViewProps) => {
         </CardContent>
         <CardActions>
           {actionButtons?.map((button) => (
-            <Button key={button.text} sx={{ display: 'flex', gap: 1 }} onClick={button.onClick} size="small" color="primary">
+            <Button key={button.text} sx={{ display: 'flex', gap: 1, width: '50%' }} onClick={button.onClick} size="small" color="primary">
               {button.text}
               {button?.icon}
             </Button>

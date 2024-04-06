@@ -1,37 +1,30 @@
-import { Box, Button, Stack, TextField, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { Box, Button, Stack, TextField, Typography, styled } from '@mui/material';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FormComponent } from 'src/components';
-import { useNotification } from 'src/hooks';
-import { database, studentAdmissionFields } from 'src/libs';
-import { SaveFile, SetDocument } from 'src/utils';
+import { FormComponent, Loader } from 'src/components';
+import { useAppDispatch, useNotification } from 'src/hooks';
+import { studentAdmissionFields } from 'src/libs';
+import { SaveFile } from 'src/utils';
 
 import './Register.styles.scss';
+import { AttachDocument } from 'src/templates';
+import { AddRegister } from 'src/store';
 
 const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
-  const [image, setImage] = useState<File | undefined>(undefined);
+  const formRef = useRef<FormHandle | null>(null);
+  const [userImage, setUserImage] = useState<File[]>([]);
   const [form, setform] = useState({});
   const showNotification = useNotification();
+  const dispatch = useAppDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  const handleImageChange = async (e: any) => {
-    const selected = e.target.files[0];
-    const MAX_SIZE = 200000;
-
-    if (selected && selected.size > MAX_SIZE) {
-      showNotification('File is too big! Please select an image less than 200KB', 'info');
-      setImage(undefined);
-    } else if (selected) {
-      setImage(selected);
-    }
-  };
-
   const handleForm = async (formdata: any) => {
     try {
       setLoading(true);
+      const image = userImage?.[0];
       if (!image) throw new Error('Please select an image!');
-      const path = `${Date.now()}-${image.name}`;
+      const path = `${Date.now()}-${image?.name}`;
       try {
         await SaveFile(path, image);
       } catch (error) {
@@ -43,13 +36,13 @@ const RegisterPage = () => {
         formType: location?.state?.id,
         image: path
       };
-
-      const { error } = await SetDocument(database.register as IndexDbKeysType, data);
-
-      if (error) {
-        throw new Error('Failed to add data!');
-      }
+      console.log('data: ', data);
+      await dispatch(AddRegister(data));
+      const ddddd = await formRef.current?.resetForm();
+      console.log('ddddd: ', ddddd);
       setLoading(false);
+      setform({});
+      setUserImage([]);
       return showNotification('Data added successfully!', 'success');
     } catch (error: any) {
       setLoading(false);
@@ -60,11 +53,20 @@ const RegisterPage = () => {
   useEffect(() => { if (!location?.state?.message) { showNotification('Please choose any options from service List', 'info'); navigate(-1); } }, []);
 
   return (
-    <Box>
-      <Typography variant="h5">{location?.state?.message}</Typography>
-      <input type="file" onChange={handleImageChange} />
-      <FormComponent className="form-wrapper" sx={{ maxWidth: '400px', margin: '30px', }} fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} />
-    </Box>
+    <>
+      {loading && <Loader />}
+      <Stack sx={{ p: 3, m: 3, gap: 3, mr: 'auto', ml: 'auto', border: '1px solid black', borderRadius: '4px', boxSizing: 'border-box', width: '100%', maxWidth: '1000px' }} alignItems="center" justifyContent="center">
+        <Typography textAlign="center" variant="h5">
+          Registration for
+          {' '}
+          {location?.state?.message}
+        </Typography>
+        <Stack direction="row" sx={{ width: '100%' }}>
+          <AttachDocument sx={{ width: '200px !important' }} maxImages={1} design="card" cardShape="square" removable attachDocument={userImage} setAttachDocument={setUserImage} />
+          <FormComponent className="form-wrapper" sx={{ flex: 1 }} fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} ref={formRef} />
+        </Stack>
+      </Stack>
+    </>
   );
 };
 

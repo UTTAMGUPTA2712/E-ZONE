@@ -1,0 +1,124 @@
+#attached-file-container.MuiStack-root {
+    gap: 12px;
+    width: 100%;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: flex-start;
+
+    .round-card,.square-card {
+      display: flex;
+      width: 150px;
+      aspect-ratio: 1/1;
+      border: 1px dashed #1976d2;
+      padding: 4px;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .remove-button{
+        position: absolute;
+        top: auto;
+        left: auto;
+        bottom: auto;
+        right: auto;
+        opacity: 0;
+        background-color: white;
+        border-radius: 50%;
+        padding: 5px;
+        box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      &:hover{
+       .remove-button{
+        opacity: 1;
+       }
+       img{
+          filter: blur(3px);
+       }
+      }
+    }    
+    .round-card {
+      border-radius: 50%;
+      img{
+        border-radius: 50%;
+      }
+    }
+    .square-card{
+      border-radius: 5px;
+      img{
+        border-radius: 5px;
+      }
+    }
+
+    .attached-files {
+      flex-grow: 1;
+      padding: 16px;
+      gap: 16px;
+      display: flex;
+      min-width: 100px;
+      max-width: 32%;
+      width: 32%;
+      border-radius: 5px;
+      border-radius: 4px;
+      position: relative;
+      align-items: center;
+      padding-right: 10px;
+      padding-bottom: 10px;
+      box-sizing: border-box;
+      border: 1px solid #e0e0e0;
+  
+      .file-name {
+        overflow: hidden;
+        padding-right: 5px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+  
+      .file-remove {
+        cursor: pointer;
+      }
+  
+      .error-icon {
+        color: red !important;
+      }
+    }
+  }
+  #attach-document-input {
+    cursor: pointer;
+    width: 100%;
+    row-gap: 8px;
+    display: flex;
+    padding: 24px 16px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px dashed #1976d2;
+    border-radius: 4px;
+    background-color: rgba(25, 118, 210, 0.08);
+    .upload-icon-box {
+      .attach-icon {
+        color: #1976d2;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background-color: #1976d214;
+      }
+    }
+  }
+  @media screen and (max-width: 768px) {
+    #attached-file-container.MuiStack-root {
+      .attached-files {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  }
+  

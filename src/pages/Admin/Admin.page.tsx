@@ -48,6 +48,8 @@ const HomePage = () => {
     }
   };
 
+  useEffect(() => { if (services.length === 0)getData(); }, []);
+
   return (
     <Box sx={{ padding: '30px' }}>
       <Stack direction="row" alignItems="center">

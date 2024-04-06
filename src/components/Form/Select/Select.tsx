@@ -20,20 +20,20 @@ const SelectComponent = (props: SelectComponentType) => {
 
   return (
     <FormControl fullWidth>
-      <InputLabel id={label}>{label}</InputLabel>
+      <InputLabel error={!!error} id={label} htmlFor={`select-input-${name}`}>{label}</InputLabel>
       <Controller
         name={name}
         control={control}
         render={({ field }) => (
           <Select
             labelId={label}
-            displayEmpty
-            id={name}
+            id={`select-input-${name}`}
             label={label}
             error={!!error}
             disabled={disabled}
             fullWidth
             {...field}
+            name={name}
             value={field.value || ''}
             MenuProps={{
               sx: {
@@ -51,12 +51,14 @@ const SelectComponent = (props: SelectComponentType) => {
               }
             }}
           >
+            <MenuItem value="">
+              <em>None</em>
+            </MenuItem>
             {option.map((item) => <MenuItem key={item.value} value={item.value}>{item.label}</MenuItem>)}
           </Select>
         )}
       />
       <FormHelperText error={!!error}>{error?.message}</FormHelperText>
-      {/* {error && <p>{error.message}</p>} */}
     </FormControl>
   );
 };

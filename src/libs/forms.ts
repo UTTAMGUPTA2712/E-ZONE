@@ -44,6 +44,14 @@ export const courseFields: FormFieldType[] = [
 
 export const studentAdmissionFields: FormFieldType[] = [
     {
+        type: 'file',
+        name: 'image',
+        label: 'Image',
+        validation: {
+            required: 'Image is required'
+        }
+    },
+    {
         type: 'text',
         name: 'name',
         label: 'Student Name',
@@ -164,12 +172,4 @@ export const studentAdmissionFields: FormFieldType[] = [
             }
         }
     },
-    // {
-    //     type: 'file',
-    //     name: 'image',
-    //     label: 'Image',
-    //     validation: {
-    //         required: 'Image is required'
-    //     }
-    // },
 ];

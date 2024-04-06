@@ -21,20 +21,30 @@ export const routes = (user: any) => [
                 element: <HomePage />
             },
             {
-                path: 'admin',
-                element: user?.title === process.env.REACT_APP_ADMIN_KEY ? <AdminPage /> : <Navigate to="/" />,
-            },
-            {
                 path: 'login',
                 element: <AuthenticationPage />
             },
             {
-                path: 'register',
-                element: <RegisterPage />
-            },
-            {
                 path: 'about',
                 element: <AboutPage />
+            },
+            {
+                path: '*',
+                element: <Error />
+            },
+        ]
+    },
+    {
+        path: '',
+        element: user?.title === process.env.REACT_APP_ADMIN_KEY ? <BaseLayout /> : <Navigate to="/" />,
+        children: [
+            {
+                path: 'admin',
+                element: <AdminPage />,
+            },
+            {
+                path: 'register',
+                element: <RegisterPage />
             },
             {
                 path: '*',

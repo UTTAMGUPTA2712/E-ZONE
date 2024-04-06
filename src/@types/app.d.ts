@@ -12,4 +12,5 @@ interface FormFieldType {
 
 interface FormHandle {
     submitForm: () => void;
+    resetForm: () => void;
 }
