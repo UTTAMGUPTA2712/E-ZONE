@@ -35,7 +35,7 @@ const InputComponent = forwardRef((props: InputComponentType) => {
           id={`input-field-${name}`}
           error={Boolean(error)}
           disabled={disabled}
-          value={register.value || ''}
+          // value={register.value || ''}
           inputProps={{
             shrink: true,
           }}
