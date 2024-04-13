@@ -3,7 +3,7 @@ import { database } from 'src/libs';
 import { GetDocuments, SetDocument } from 'src/utils';
 
 export const GetCourse = createAsyncThunk('courses/getCourse', async () => {
-    const { result, error } = await GetDocuments(database.course, null, 10);
+    const { result, error } = await GetDocuments(database.course);
     return result;
 });
 

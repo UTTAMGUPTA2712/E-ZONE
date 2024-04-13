@@ -4,3 +4,4 @@ export * from './Form';
 export * from './Carousal';
 export * from './View';
 export * from './Modal';
+export * from './ImageRenderer';

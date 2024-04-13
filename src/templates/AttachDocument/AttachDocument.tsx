@@ -7,7 +7,7 @@ import { useNotification } from 'src/hooks';
 import './AttachDocument.styles.scss';
 
 const FileType = ['jpg', 'jpeg', 'png'];
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
+const MAX_FILE_SIZE = 200 * 1024;
 
 interface AttachDocumentProps {
   maxImages: number;
@@ -56,10 +56,10 @@ export const AttachDocument = (props: AttachDocumentProps) => {
       });
 
       if (invalidFileType) {
-        showNotification('FileTypeError', 'error');
+        showNotification('Only Image is Allowed!!', 'error');
       }
       if (invalidFileSize) {
-        showNotification('FileSizeError', 'error');
+        showNotification('File Size should be under 200KB!!', 'info');
       }
 
       setAttachDocument((prevDocuments) => [...prevDocuments, ...validFiles]);

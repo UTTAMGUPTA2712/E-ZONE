@@ -71,11 +71,11 @@ const HomePage = () => {
       <Box className={`${view}-view`}>
         {services.map((service) => {
           const actionButtons = [
-            { text: 'View students', onClick: () => { navigate('/students', { state: { id: service.id, message: service.name } }); }, icon: <Visibility /> },
-            { text: 'Add Students', onClick: () => { navigate('/register', { state: { id: service.id, message: service.name } }); }, icon: <Add /> }
+            { text: 'View students', onClick: () => { navigate('/student', { state: { id: service.uuid, message: service.name } }); }, icon: <Visibility /> },
+            { text: 'Add Students', onClick: () => { navigate('/register', { state: { id: service.uuid, message: service.name } }); }, icon: <Add /> }
           ];
           return (
-            <Fragment key={service.id}>
+            <Fragment key={service.uuid}>
               <View type={view} title={service.name} description={service.description} actionButtons={actionButtons} />
             </Fragment>
           );

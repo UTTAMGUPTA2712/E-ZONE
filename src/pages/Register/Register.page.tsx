@@ -51,6 +51,7 @@ const RegisterPage = () => {
   };
 
   useEffect(() => { if (!location?.state?.message) { showNotification('Please choose any options from service List', 'info'); navigate(-1); } }, []);
+  console.log('location?.state: ', location?.state);
 
   return (
     <>
