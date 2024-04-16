@@ -13,10 +13,10 @@ export const AddRegister = createAsyncThunk('register/addRegister', async (data:
     const currentYear = new Date().getFullYear();
     const indexKey = indexDbKeys[database.register as IndexDbKeysType];
     const { result: index } = await getIndexValue(indexKey);
-    const id = `EZA${currentYear}${String(index + 1).padStart(4, '0')}`;
-    console.log('id: ', id);
-    const newData = { ...data, uuid: id };
-    const result = await SetDocument(database.register as IndexDbKeysType, newData, id);
+    const uuid = `EZA${currentYear}${String(index + 1).padStart(4, '0')}`;
+    const createdAt = new Date().toISOString();
+    const newData = { ...data, uuid, createdAt };
+    const result = await SetDocument(database.register as IndexDbKeysType, newData, uuid);
     await addIndexValue(indexKey);
     return result;
 });

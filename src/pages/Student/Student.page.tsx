@@ -65,7 +65,6 @@ const StudentPage = () => {
           </Stack>
           <List>
             <Divider />
-
             {
               studentData?.map((student, index) => {
                 if (id && student.formType !== id) return null;
@@ -74,11 +73,12 @@ const StudentPage = () => {
                   <>
                     <ListItem
                       key={student.uuid}
-                      alignItems="flex-start" secondaryAction={(
+                      alignItems="flex-start"
+                      secondaryAction={(
                         <IconButton aria-label={`View ${student.name}`} title={`View ${student.name}`} onClick={() => navigate(`/student/${student.uuid}`)}>
                           <Visibility />
                         </IconButton>
-                  )}
+                      )}
                     >
                       <ListItemAvatar>
                         <ImageRenderer alt={student.name} src={student.image} />
@@ -86,24 +86,25 @@ const StudentPage = () => {
                       <ListItemText
                         primary={student?.name}
                         secondary={(
-                          <>
-                            <Typography
-                              sx={{ display: 'inline' }}
-                              component="span"
-                              variant="body2"
-                              color="text.primary"
-                            >
-                              {student?.name}
-                            </Typography>
-                            {" — Wish I could come, but I'm out of town this…"}
-                          </>
-                  )}
+                          <Stack justifyContent="space-between">
+                            <Box>
+                              <Typography variant="h5">Phone No. :</Typography>
+                              {' '}
+                              <Typography variant="body2">{student?.phone}</Typography>
+                            </Box>
+                            <Box>
+                              <Typography variant="h5">Registration date :</Typography>
+                              {' '}
+                              <Typography variant="body2">{student?.createdAt}</Typography>
+                            </Box>
+                          </Stack>
+                      )}
                       />
                     </ListItem>
                     <Divider />
                   </>
               );
-})
+              })
             }
           </List>
         </Stack>

@@ -8,7 +8,13 @@ export const GetDocuments = async (database: string) => {
 
     try {
         const querySnapshot = await getDocs(colRef);
-        result = querySnapshot.docs.map((doc) => doc.data());
+        result = querySnapshot.docs.map((doc) => {
+            const data = doc.data();
+            if (data.dob) {
+                data.dob = data.dob.toDate().toString();
+            }
+            return data;
+        });
     } catch (e) {
         error = e;
     }
