@@ -1,7 +1,7 @@
-import { Avatar, Box, Button, Chip, Divider, FormControl, FormHelperText, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Menu, MenuItem, Modal, OutlinedInput, Stack, TextField, Typography, styled } from '@mui/material';
+import { Avatar, Box, Button, Chip, Divider, FormControl, FormHelperText, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Stack, TextField, Typography, styled } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { FormComponent, ImageRenderer, Loader } from 'src/components';
+import { CertificateComponent, Modal } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
 import { GetFile, SaveFile } from 'src/utils';
@@ -10,6 +10,7 @@ import './StudentId.styles.scss';
 import { AttachDocument } from 'src/templates';
 import { Email, HolidayVillage, Home, LocationCity, PersonPinCircle, Phone, Refresh, Search, Visibility } from '@mui/icons-material';
 import { GetRegister } from 'src/store';
+import { downloadPdf } from 'src/libs/helper';
 
 const StudentIdPage = () => {
   const { id } = useParams();
@@ -112,7 +113,41 @@ const StudentIdPage = () => {
           </ListItem>
         </List>
       </Box>
-      <Box sx={{ bgcolor: 'black' }} />
+      <Box sx={{ p: 2 }}>
+        <ListItem>
+          <ListItemAvatar>
+            <Avatar>
+              <Refresh />
+            </Avatar>
+          </ListItemAvatar>
+          <ListItemText primary="Refresh" secondary="Click to refresh the page" />
+        </ListItem>
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<Visibility />}
+          onClick={() => {
+            const element = document.getElementById('studentid-page-container');
+            if (element) {
+              downloadPdf('student-id.pdf', element);
+            }
+          }}
+        >
+          Download ID Card
+        </Button>
+        <ListItem>
+          <ListItemText>
+            description
+          </ListItemText>
+          <ListItemButton>
+            <Modal title="Certificate" onConfirm={() => downloadPdf(`${studentData?.name[0]}-certificate.pdf`, document.getElementById(`#${studentData?.name[0]}-certificate`) as HTMLElement)}>
+              <Box id={`#${studentData?.name[0]}-certificate`}>
+                <CertificateComponent student={studentData} />
+              </Box>
+            </Modal>
+          </ListItemButton>
+        </ListItem>
+      </Box>
     </Box>
   );
 };

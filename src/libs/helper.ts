@@ -2,7 +2,7 @@
 import jsPDF from 'jspdf';
 
 export const downloadPdf = async (name: string, element: HTMLElement) => {
-    const report = new jsPDF();
+    const report = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
     const options = {
         top: 10,
         bottom: 10,

@@ -13,7 +13,7 @@ interface ModalProps {
     children?: React.ReactNode;
     confirmText?: string;
     cancelText?: string;
-    onConfirm?: () => boolean | Promise<boolean>;
+    onConfirm?: (() => boolean) | (()=>Promise<boolean>) | (() => void);
     onCancel?: () => void;
     fullScreen?: boolean;
 }
