@@ -11,7 +11,7 @@ interface BaseLayoutProps {
 }
 
 export const BaseLayout: FC<BaseLayoutProps> = () => (
-  <Box className="baselayout-container">
+  <Box id="target" className="baselayout-container">
     <Header />
     <Stack className="baselayout-outlet">
       <Outlet />

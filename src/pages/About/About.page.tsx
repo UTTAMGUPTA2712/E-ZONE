@@ -5,9 +5,7 @@ import mapPic from 'src/assets/images/map.png';
 
 import './About.styles.scss';
 
-const AboutPage = () => {
-    const navigate = useNavigate();
-    return (
+const AboutPage = () => (
         <Box className="aboutpage">
             <Paper className="container" elevation={2}>
                 <Box sx={{ flex: 1 }}>
@@ -23,6 +21,5 @@ const AboutPage = () => {
             </Paper>
         </Box>
     );
-};
 
 export default AboutPage;

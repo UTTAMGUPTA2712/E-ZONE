@@ -6,3 +6,4 @@ export * from './View';
 export * from './Modal';
 export * from './ImageRenderer';
 export * from './Certificate';
+export * from './TypeWriterEffect';
