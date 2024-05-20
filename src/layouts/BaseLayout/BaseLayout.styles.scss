@@ -4,7 +4,8 @@
     // overflow: hidden;
 
     .baselayout-outlet {
-        height: calc(100% - 64px);
+        // height: calc(100% - 64px);
+        height: 100%;
         width: 100%;
         overflow: auto;
     }

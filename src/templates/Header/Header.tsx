@@ -25,12 +25,12 @@ export const Header = () => {
     const navigate = useNavigate();
 
     return (
-        <AppBar position="sticky">
+        <AppBar sx={{ background: '#00000000', boxShadow: 'none' }} position="fixed">
             <Toolbar>
-                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => navigate('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer' }}>
+                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => navigate('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
                     {/* <School />
                     ACADEMY */}
-                    profile
+                    E-Zone
                 </Typography>
                 <IconButton onClick={() => navigate('/about')}>
                     <Info titleAccess="About Us" fontSize="large" sx={{ color: 'white' }} />
