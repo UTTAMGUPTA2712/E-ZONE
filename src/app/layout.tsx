@@ -13,6 +13,7 @@ import theme from 'src/theme/Theme';
 import { StyledMaterialDesignContent } from 'src/hooks';
 
 import 'src/global.styles.scss';
+import { BaseLayout } from 'src/layouts';
 
 const persistor = persistStore(store);
 
@@ -44,7 +45,9 @@ export default function RootLayout({
                   }}
                 >
                   <CssBaseline />
-                  {children}
+                  <BaseLayout>
+                    {children}
+                  </BaseLayout>
                 </SnackbarProvider>
               </PersistGate>
             </Provider>

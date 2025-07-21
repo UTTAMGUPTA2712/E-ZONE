@@ -25,32 +25,32 @@ export const Header = () => {
     };
 
     return (
-        <AppBar sx={{ background: '#01579B', boxShadow: 'none' }} position="fixed">
+        <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, background: '#fff', color: 'black', boxShadow: 'none' }}>
             <Toolbar>
-                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'white' }}>
+                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
                     <School sx={{ mr: 1 }} />
                     E-Zone
                 </Typography>
                 {user && (
-                    <IconButton onClick={() => router.push('/courses')} sx={{ color: pathname.startsWith('/courses') ? 'yellow' : 'white' }}>
+                    <IconButton onClick={() => router.push('/courses')} sx={{ color: pathname.startsWith('/courses') ? '#01579B' : 'black' }}>
                         <MenuBook titleAccess="Courses" fontSize="large" />
                     </IconButton>
                 )}
-                <IconButton onClick={() => router.push('/about')} sx={{ color: pathname.startsWith('/about') ? 'yellow' : 'white' }}>
+                <IconButton onClick={() => router.push('/about')} sx={{ color: pathname.startsWith('/about') ? '#01579B' : 'black' }}>
                     <Info titleAccess="About Us" fontSize="large" />
                 </IconButton>
                 {user && (
                     <Button
                         variant={pathname.startsWith('/profile') ? 'contained' : 'text'}
-                        color={pathname.startsWith('/profile') ? 'secondary' : 'inherit'}
+                        color={pathname.startsWith('/profile') ? 'primary' : 'inherit'}
                         onClick={() => router.push('/profile')}
-                        sx={{ ml: 1, color: pathname.startsWith('/profile') ? 'white' : 'white', background: pathname.startsWith('/profile') ? '#ff9800' : 'none' }}
+                        sx={{ ml: 1, color: pathname.startsWith('/profile') ? 'white' : 'black', background: pathname.startsWith('/profile') ? '#01579B' : 'none' }}
                     >
                         Profile
                     </Button>
                 )}
                 {user?.role === 'admin' && (
-                    <IconButton onClick={() => router.push('/admin')} sx={{ color: pathname.startsWith('/admin') ? 'yellow' : 'white' }}>
+                    <IconButton onClick={() => router.push('/admin')} sx={{ color: pathname.startsWith('/admin') ? '#01579B' : 'black' }}>
                         <AdminPanelSettings titleAccess="Admin Panel" fontSize="large" />
                     </IconButton>
                 )}
