@@ -36,8 +36,7 @@ const AuthenticationPage = () => {
     }
     setLoading(false);
   };
-  useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearError()); } }, [error]);
-  useEffect(() => { if (user) router.push('/'); }, [user, router]);
+  useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearAuthError()); } }, [error]);
 
   return (
     <Box>

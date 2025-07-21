@@ -19,7 +19,7 @@ export const enrollmentSlice = createSlice({
     name: 'enrollment',
     initialState,
     reducers: {
-        clearError: (state) => {
+        clearEnrollmentError: (state) => {
             state.error = null;
         },
     },
@@ -39,5 +39,5 @@ export const enrollmentSlice = createSlice({
     }
 });
 
-export const { clearError } = enrollmentSlice.actions;
+export const { clearEnrollmentError } = enrollmentSlice.actions;
 export default enrollmentSlice.reducer;

@@ -17,7 +17,7 @@ export const quizSlice = createSlice({
     name: 'quiz',
     initialState,
     reducers: {
-        clearError: (state) => {
+        clearQuizError: (state) => {
             state.error = null;
         },
     },
@@ -51,5 +51,5 @@ export const quizSlice = createSlice({
     }
 });
 
-export const { clearError } = quizSlice.actions;
+export const { clearQuizError } = quizSlice.actions;
 export default quizSlice.reducer;
