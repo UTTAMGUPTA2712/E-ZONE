@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-indent-props */
 /* eslint-disable react/jsx-indent */
 import { AppBar, Avatar, Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { AdminPanelSettings, Google, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School } from '@mui/icons-material';
 import { GoogleLogin } from 'src/utils';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
@@ -13,6 +13,7 @@ export const Header = () => {
     const showNotification = useNotification();
     const dispatch = useAppDispatch();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const router = useRouter();
 
     const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
@@ -22,21 +23,19 @@ export const Header = () => {
         setAnchorEl(null);
     };
 
-    const navigate = useNavigate();
-
     return (
         <AppBar sx={{ background: '#00000000', boxShadow: 'none' }} position="fixed">
             <Toolbar>
-                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => navigate('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
+                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
                     {/* <School />
                     ACADEMY */}
                     E-Zone
                 </Typography>
-                <IconButton onClick={() => navigate('/about')}>
+                <IconButton onClick={() => router.push('/about')}>
                     <Info titleAccess="About Us" fontSize="large" sx={{ color: 'white' }} />
                 </IconButton>
                 {user?.title === process.env.REACT_APP_ADMIN_KEY && (
-                    <IconButton onClick={() => navigate('/admin')}>
+                    <IconButton onClick={() => router.push('/admin')}>
                         <AdminPanelSettings titleAccess="Admin Panel" fontSize="large" sx={{ color: 'white' }} />
                     </IconButton>
                 )}
@@ -83,7 +82,7 @@ export const Header = () => {
                             </>
                         )
                         : (
-                            <Button variant="contained" onClick={() => navigate('/login')}>
+                            <Button variant="contained" onClick={() => router.push('/login')}>
                                 Login
                             </Button>
                         )

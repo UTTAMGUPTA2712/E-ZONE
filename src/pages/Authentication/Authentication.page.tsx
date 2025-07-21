@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FormComponent, Loader } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { database, loginFormFields } from 'src/libs';
@@ -16,9 +16,9 @@ const AuthenticationPage = () => {
   const [loading, setLoading] = useState(false);
   const [form, setform] = useState({});
   const showNotification = useNotification();
-  const location = useLocation();
+  const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const router = useRouter();
   const handleForm = async (formdata: any) => {
     setLoading(true);
     await dispatch(Login(formdata));
@@ -37,7 +37,7 @@ const AuthenticationPage = () => {
     setLoading(false);
   };
   useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearError()); } }, [error]);
-  useEffect(() => { if (user) navigate('/'); }, [handleForm]);
+  useEffect(() => { if (user) router.push('/'); }, [user, router]);
 
   return (
     <Box>

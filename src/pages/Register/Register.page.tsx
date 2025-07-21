@@ -1,6 +1,6 @@
 import { Box, Button, Stack, TextField, Typography, styled } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FormComponent, Loader } from 'src/components';
 import { useAppDispatch, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
@@ -17,8 +17,12 @@ const RegisterPage = () => {
   const [form, setform] = useState({});
   const showNotification = useNotification();
   const dispatch = useAppDispatch();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  
+  const id = searchParams.get('id');
+  const message = searchParams.get('message');
+
   const handleForm = async (formdata: any) => {
     try {
       setLoading(true);
@@ -33,7 +37,7 @@ const RegisterPage = () => {
 
       const data = {
         ...formdata,
-        formType: location?.state?.id,
+        formType: id,
         image: path
       };
       console.log('data: ', data);
@@ -50,8 +54,12 @@ const RegisterPage = () => {
     }
   };
 
-  useEffect(() => { if (!location?.state?.message) { showNotification('Please choose any options from service List', 'info'); navigate(-1); } }, []);
-  console.log('location?.state: ', location?.state);
+  useEffect(() => { 
+    if (!message) { 
+      showNotification('Please choose any options from service List', 'info'); 
+      router.back(); 
+    } 
+  }, [message, router, showNotification]);
 
   return (
     <>
@@ -60,7 +68,7 @@ const RegisterPage = () => {
         <Typography textAlign="center" variant="h5">
           Registration for
           {' '}
-          {location?.state?.message}
+          {message}
         </Typography>
         <Stack direction="row" sx={{ width: '100%' }}>
           <AttachDocument sx={{ width: '200px !important' }} maxImages={1} design="card" cardShape="square" removable attachDocument={userImage} setAttachDocument={setUserImage} />

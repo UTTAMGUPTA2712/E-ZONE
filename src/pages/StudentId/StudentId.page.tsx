@@ -1,6 +1,6 @@
 import { Avatar, Box, Button, Chip, Divider, FormControl, FormHelperText, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Stack, TextField, Typography, styled } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import { CertificateComponent, Modal } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
@@ -14,10 +14,12 @@ import { downloadPdf } from 'src/libs/helper';
 
 const StudentIdPage = () => {
   const { id } = useParams();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const studentData = useAppSelector((state) => state.register.register).find((student) => student.uuid === id);
   const [imageUrl, setImageUrl] = useState<string>();
   const showNotification = useNotification();
+
   useEffect(() => {
     const fetchImage = async () => {
       if (studentData?.image) {
@@ -30,7 +32,8 @@ const StudentIdPage = () => {
 
   if (!studentData) {
     showNotification('Student not found! Try refreshing the Student List', 'error');
-    return <Navigate to="/admin" />;
+    router.push('/admin');
+    return null;
   }
 
   return (

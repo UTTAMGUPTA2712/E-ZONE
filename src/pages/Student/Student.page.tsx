@@ -1,6 +1,6 @@
 import { Avatar, Box, Button, Divider, FormControl, FormHelperText, IconButton, InputAdornment, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Menu, MenuItem, Modal, OutlinedInput, Stack, TextField, Typography, styled } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FormComponent, ImageRenderer, Loader } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
@@ -16,7 +16,7 @@ const StudentPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const courses = useAppSelector((state) => state.courses.courses);
   const [id, setId] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
   const studentData = useAppSelector((state) => state.register.register);
   console.log('studentData: ', studentData);
   const dispatch = useAppDispatch();
@@ -75,7 +75,7 @@ const StudentPage = () => {
                       key={student.uuid}
                       alignItems="flex-start"
                       secondaryAction={(
-                        <IconButton aria-label={`View ${student.name}`} title={`View ${student.name}`} onClick={() => navigate(`/student/${student.uuid}`)}>
+                        <IconButton aria-label={`View ${student.name}`} title={`View ${student.name}`} onClick={() => router.push(`/student/${student.uuid}`)}>
                           <Visibility />
                         </IconButton>
                       )}

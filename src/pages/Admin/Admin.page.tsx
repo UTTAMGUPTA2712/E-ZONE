@@ -1,7 +1,7 @@
 import { Add, AddCard, List, Refresh, Style, Visibility } from '@mui/icons-material';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { FormComponent, Modal, View } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { courseFields } from 'src/libs';
@@ -14,7 +14,7 @@ const HomePage = () => {
   const formRef = useRef<FormHandle | null>(null);
   const dispatch = useAppDispatch();
   const view = useAppSelector((state) => state.app.cardType);
-  const navigate = useNavigate();
+  const router = useRouter();
   const [formData, setformData] = useState({});
   const [loading, setLoading] = useState(false);
   const showNotification = useNotification();
@@ -71,8 +71,8 @@ const HomePage = () => {
       <Box className={`${view}-view`}>
         {services.map((service) => {
           const actionButtons = [
-            { text: 'View students', onClick: () => { navigate('/student', { state: { id: service.uuid, message: service.name } }); }, icon: <Visibility /> },
-            { text: 'Add Students', onClick: () => { navigate('/register', { state: { id: service.uuid, message: service.name } }); }, icon: <Add /> }
+            { text: 'View students', onClick: () => { router.push(`/student?id=${service.uuid}&message=${service.name}`); }, icon: <Visibility /> },
+            { text: 'Add Students', onClick: () => { router.push(`/register?id=${service.uuid}&message=${service.name}`); }, icon: <Add /> }
           ];
           return (
             <Fragment key={service.uuid}>
