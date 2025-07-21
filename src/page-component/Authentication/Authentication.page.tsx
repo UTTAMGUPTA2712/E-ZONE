@@ -36,7 +36,7 @@ const AuthenticationPage = () => {
     }
     setLoading(false);
   };
-  useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearAuthError()); } }, [error]);
+  useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearError()); } }, [error]);
 
   return (
     <Box>

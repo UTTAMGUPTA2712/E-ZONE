@@ -19,7 +19,7 @@ export const authSlice = createSlice({
             state.user = action.payload;
         },
         logout: () => initialState,
-        clearAuthError: (state) => {
+        clearError: (state) => {
             state.error = null;
         },
     },
@@ -35,5 +35,5 @@ export const authSlice = createSlice({
     }
 });
 
-export const { logUser, logout, clearAuthError } = authSlice.actions;
+export const { logUser, logout, clearError } = authSlice.actions;
 export default authSlice.reducer;

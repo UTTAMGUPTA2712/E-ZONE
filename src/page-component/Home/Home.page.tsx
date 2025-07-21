@@ -118,7 +118,7 @@ const HomePage = () => {
             </Typography>
           </Box>
         </Stack>
-      </Stack>
+      </Box>
 
       {/* Courses Section */}
       <Box sx={{ py: 8, px: 4, bgcolor: 'grey.50' }}>

@@ -19,7 +19,7 @@ const RegisterPage = () => {
   const handleForm = async (formdata: any) => {
     try {
       setLoading(true);
-      
+
       // Validate password confirmation
       if (formdata.password !== formdata.confirmPassword) {
         throw new Error('Passwords do not match!');
@@ -33,7 +33,7 @@ const RegisterPage = () => {
         role: 'student',
         createdAt: new Date().toISOString()
       };
-      
+
       await SetDocument(database.user as IndexDbKeysType, data, formdata.email);
       formRef.current?.resetForm();
       setLoading(false);
@@ -49,21 +49,21 @@ const RegisterPage = () => {
   return (
     <>
       {loading && <Loader />}
-      <Box sx={{ 
-        minHeight: '100vh', 
-        display: 'flex', 
-        alignItems: 'center', 
+      <Box sx={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
         justifyContent: 'center',
         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
         py: 4
       }}>
-        <Stack sx={{ 
-          p: 4, 
-          gap: 3, 
-          bgcolor: 'white', 
-          borderRadius: 2, 
+        <Stack sx={{
+          p: 4,
+          gap: 3,
+          bgcolor: 'white',
+          borderRadius: 2,
           boxShadow: 3,
-          width: '100%', 
+          width: '100%',
           maxWidth: '500px',
           mx: 2
         }} alignItems="center">
@@ -73,20 +73,20 @@ const RegisterPage = () => {
           <Typography textAlign="center" variant="body1" color="text.secondary" sx={{ mb: 2 }}>
             Join E-Zone Education Center and start your learning journey
           </Typography>
-          <FormComponent 
-            className="form-wrapper" 
-            sx={{ width: '100%' }} 
-            fields={studentAdmissionFields} 
-            formData={form} 
-            setformData={(data) => { setform(data); handleForm(data); }} 
+          <FormComponent
+            className="form-wrapper"
+            sx={{ width: '100%' }}
+            fields={studentAdmissionFields}
+            formData={form}
+            setformData={(data) => { setform(data); handleForm(data); }}
             ref={formRef}
             buttonText="Create Account"
             buttonFullwidth
           />
           <Typography variant="body2" color="text.secondary" textAlign="center">
             Already have an account?{' '}
-            <Button 
-              variant="text" 
+            <Button
+              variant="text"
               onClick={() => router.push('/login')}
               sx={{ textTransform: 'none', p: 0, minWidth: 'auto' }}
             >
@@ -95,7 +95,6 @@ const RegisterPage = () => {
           </Typography>
         </Stack>
       </Box>
-      </Stack>
     </>
   );
 };
