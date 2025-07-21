@@ -1,1 +1,1 @@
-export * from './Register.page';
+export { default } from './Register.page';
