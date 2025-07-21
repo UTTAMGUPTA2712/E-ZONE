@@ -1,0 +1,28 @@
+.quiz-page {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.quiz-card {
+  .question-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    
+    &.selected {
+      border-color: #1976d2;
+      background-color: rgba(25, 118, 210, 0.04);
+    }
+  }
+}
+
+.timer-warning {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}

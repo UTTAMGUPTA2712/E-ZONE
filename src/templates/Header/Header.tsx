@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-indent */
 import { AppBar, Avatar, Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { AdminPanelSettings, Google, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School } from '@mui/icons-material';
+import { AdminPanelSettings, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School, MenuBook } from '@mui/icons-material';
 import { GoogleLogin } from 'src/utils';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { logout, logUser } from 'src/store';
@@ -27,10 +27,14 @@ export const Header = () => {
         <AppBar sx={{ background: '#00000000', boxShadow: 'none' }} position="fixed">
             <Toolbar>
                 <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
-                    {/* <School />
-                    ACADEMY */}
+                    <School sx={{ mr: 1 }} />
                     E-Zone
                 </Typography>
+                {user && (
+                    <IconButton onClick={() => router.push('/courses')}>
+                        <MenuBook titleAccess="Courses" fontSize="large" sx={{ color: 'white' }} />
+                    </IconButton>
+                )}
                 <IconButton onClick={() => router.push('/about')}>
                     <Info titleAccess="About Us" fontSize="large" sx={{ color: 'white' }} />
                 </IconButton>

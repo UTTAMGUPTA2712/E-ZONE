@@ -1,79 +1,100 @@
-import { Box, Button, Stack, TextField, Typography, styled } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { FormComponent, Loader } from 'src/components';
 import { useAppDispatch, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
-import { SaveFile } from 'src/utils';
+import { SetDocument } from 'src/utils';
+import { database } from 'src/libs';
 
 import './Register.styles.scss';
-import { AttachDocument } from 'src/templates';
-import { AddRegister } from 'src/store';
 
 const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const formRef = useRef<FormHandle | null>(null);
-  const [userImage, setUserImage] = useState<File[]>([]);
   const [form, setform] = useState({});
   const showNotification = useNotification();
-  const dispatch = useAppDispatch();
-  const searchParams = useSearchParams();
   const router = useRouter();
-
-  const id = searchParams?.get('id');
-  const message = searchParams?.get('message');
 
   const handleForm = async (formdata: any) => {
     try {
       setLoading(true);
-      const image = userImage?.[0];
-      if (!image) throw new Error('Please select an image!');
-      const path = `${Date.now()}-${image?.name}`;
-      try {
-        await SaveFile(path, image);
-      } catch (error) {
-        throw new Error('Failed to upload image!');
+      
+      // Validate password confirmation
+      if (formdata.password !== formdata.confirmPassword) {
+        throw new Error('Passwords do not match!');
       }
 
+      // Create user data
       const data = {
-        ...formdata,
-        formType: id,
-        image: path
+        name: formdata.name,
+        email: formdata.email,
+        password: formdata.password, // In production, this should be hashed
+        role: 'student',
+        createdAt: new Date().toISOString()
       };
-      console.log('data: ', data);
-      await dispatch(AddRegister(data));
-      const ddddd = await formRef.current?.resetForm();
-      console.log('ddddd: ', ddddd);
+      
+      await SetDocument(database.user as IndexDbKeysType, data, formdata.email);
+      formRef.current?.resetForm();
       setLoading(false);
       setform({});
-      setUserImage([]);
-      return showNotification('Data added successfully!', 'success');
+      showNotification('Registration successful! Please login to continue.', 'success');
+      router.push('/login');
     } catch (error: any) {
       setLoading(false);
-      return showNotification(error?.message as string, 'error');
+      showNotification(error?.message as string, 'error');
     }
   };
-
-  useEffect(() => {
-    if (!message) {
-      showNotification('Please choose any options from service List', 'info');
-      router.back();
-    }
-  }, [message, router, showNotification]);
 
   return (
     <>
       {loading && <Loader />}
-      <Stack sx={{ p: 3, m: 3, gap: 3, mr: 'auto', ml: 'auto', border: '1px solid black', borderRadius: '4px', boxSizing: 'border-box', width: '100%', maxWidth: '1000px' }} alignItems="center" justifyContent="center">
-        <Typography textAlign="center" variant="h5">
-          Registration for
-          {' '}
-          {message}
-        </Typography>
-        <Stack direction="row" sx={{ width: '100%' }}>
-          <AttachDocument sx={{ width: '200px !important' }} maxImages={1} design="card" cardShape="square" removable attachDocument={userImage} setAttachDocument={setUserImage} />
-          <FormComponent className="form-wrapper" sx={{ flex: 1 }} fields={studentAdmissionFields} formData={form} setformData={(data) => { setform(data); handleForm(data); }} ref={formRef} />
+      <Box sx={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        py: 4
+      }}>
+        <Stack sx={{ 
+          p: 4, 
+          gap: 3, 
+          bgcolor: 'white', 
+          borderRadius: 2, 
+          boxShadow: 3,
+          width: '100%', 
+          maxWidth: '500px',
+          mx: 2
+        }} alignItems="center">
+          <Typography textAlign="center" variant="h4" color="primary" gutterBottom>
+            Create Your Account
+          </Typography>
+          <Typography textAlign="center" variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+            Join E-Zone Education Center and start your learning journey
+          </Typography>
+          <FormComponent 
+            className="form-wrapper" 
+            sx={{ width: '100%' }} 
+            fields={studentAdmissionFields} 
+            formData={form} 
+            setformData={(data) => { setform(data); handleForm(data); }} 
+            ref={formRef}
+            buttonText="Create Account"
+            buttonFullwidth
+          />
+          <Typography variant="body2" color="text.secondary" textAlign="center">
+            Already have an account?{' '}
+            <Button 
+              variant="text" 
+              onClick={() => router.push('/login')}
+              sx={{ textTransform: 'none', p: 0, minWidth: 'auto' }}
+            >
+              Sign in here
+            </Button>
+          </Typography>
         </Stack>
+      </Box>
       </Stack>
     </>
   );

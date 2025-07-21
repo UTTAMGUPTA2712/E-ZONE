@@ -44,120 +44,35 @@ export const courseFields: FormFieldType[] = [
 
 export const studentAdmissionFields: FormFieldType[] = [
     {
-        type: 'file',
-        name: 'image',
-        label: 'Image',
-        validation: {
-            required: 'Image is required'
-        }
-    },
-    {
         type: 'text',
         name: 'name',
-        label: 'Student Name',
+        label: 'Full Name',
         validation: {
             required: 'Name is required',
         }
     },
     {
-        type: 'text',
-        name: 'fatherName',
-        label: 'Father Name',
+        type: 'password',
+        name: 'password',
+        label: 'Password',
         validation: {
-            required: 'Father Name is required',
-        }
-    },
-    {
-        type: 'text',
-        name: 'motherName',
-        label: 'Mother Name',
-        validation: {
-            required: 'Mother Name is required',
-        }
-    },
-    {
-        type: 'date',
-        name: 'dob',
-        label: 'Date of Birth',
-        validation: {
-            required: 'Date of birth is required'
-        }
-    },
-    {
-        type: 'select',
-        name: 'gender',
-        label: 'Gender',
-        option: [
-            { value: 'male', label: 'Male' },
-            { value: 'female', label: 'Female' },
-            { value: 'other', label: 'Other' }
-        ],
-        validation: {
-            required: 'Gender is required'
-        },
-    },
-    {
-        type: 'select',
-        name: 'qualification',
-        label: 'Qualification',
-        option: [
-            { value: '10th', label: '10th' },
-            { value: '12th', label: '12th' },
-            { value: 'Graduation', label: 'Graduation' },
-            { value: 'Post Graduation', label: 'Post Graduation' }
-        ],
-        validation: {
-            required: 'Qualification is required'
-        },
-    },
-    {
-        type: 'select',
-        name: 'state',
-        label: 'State',
-        option: indiaStates,
-        validation: {
-            required: 'State is required'
-        },
-    },
-    {
-        type: 'select',
-        name: 'district',
-        label: 'District',
-        option: [],
-        validation: {
-            required: 'District is required'
-        },
-    },
-    {
-        type: 'textarea',
-        name: 'address',
-        label: 'Address',
-        validation: {
-            required: 'Address is required'
-        }
-    },
-    {
-        type: 'text',
-        name: 'phone',
-        label: 'Phone',
-        validation: {
-            required: 'Phone is required',
+            required: 'Password is required',
+            minLength: {
+                value: 8,
+                message: 'Password must be at least 8 characters'
+            },
             pattern: {
-                value: /^[0-9]{10,}$/,
-                message: 'Invalid phone number'
+                value: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/,
+                message: 'Password must contain at least one letter and one number'
             }
         }
     },
     {
-        type: 'text',
-        name: 'pincode',
-        label: 'Pincode',
+        type: 'password',
+        name: 'confirmPassword',
+        label: 'Confirm Password',
         validation: {
-            required: 'Pincode is required',
-            pattern: {
-                value: /^[0-9]{6,6}$/,
-                message: 'Invalid pincode'
-            }
+            required: 'Please confirm your password',
         }
     },
     {
@@ -172,4 +87,46 @@ export const studentAdmissionFields: FormFieldType[] = [
             }
         }
     },
+];
+
+export const quizFields: FormFieldType[] = [
+    {
+        type: 'text',
+        name: 'title',
+        label: 'Quiz Title',
+        validation: {
+            required: 'Quiz title is required',
+        }
+    },
+    {
+        type: 'select',
+        name: 'courseId',
+        label: 'Course',
+        option: [],
+        validation: {
+            required: 'Course selection is required'
+        }
+    },
+    {
+        type: 'number',
+        name: 'timeLimit',
+        label: 'Time Limit (minutes)',
+        validation: {
+            required: 'Time limit is required',
+            min: {
+                value: 5,
+                message: 'Minimum time limit is 5 minutes'
+            },
+            max: {
+                value: 180,
+                message: 'Maximum time limit is 180 minutes'
+            }
+        }
+    },
+    {
+        type: 'textarea',
+        name: 'description',
+        label: 'Description',
+        validation: {}
+    }
 ];

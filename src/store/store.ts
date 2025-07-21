@@ -7,6 +7,8 @@ import authReducer from './auth/auth.slice';
 import coursesReducer from './courses/course.slice';
 import appReducer from './app/app.slice';
 import registerReducer from './register/register.slice';
+import quizReducer from './quiz/quiz.slice';
+import enrollmentReducer from './enrollment/enrollment.slice';
 
 const configDetail = {
   key: 'root',
@@ -19,6 +21,8 @@ const rootReducer = combineReducers({
   courses: coursesReducer,
   app: appReducer,
   register: registerReducer,
+  quiz: quizReducer,
+  enrollment: enrollmentReducer,
 });
 
 const persistReduce = persistReducer(configDetail, rootReducer);
