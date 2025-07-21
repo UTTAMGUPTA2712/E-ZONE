@@ -22,15 +22,21 @@ const HomePage = () => {
   }, [dispatch, courses.length]);
 
   const carousalList = [
-    <Box className="student-image-container">
-      <Box className="student-image" sx={{ backgroundImage: `url("/images/studentOne.png")` }} />
-    </Box>,
-    <Box className="student-image-container">
-      <Box className="student-image" sx={{ backgroundImage: `url("/images/studentTwo.png")` }} />
-    </Box>,
-    <Box className="student-image-container">
-      <Box className="student-image" sx={{ backgroundImage: `url("/images/studentThree.png")` }} />
-    </Box>
+    (
+      <Box className="student-image-container">
+        <Box className="student-image" sx={{ backgroundImage: `url("/images/studentOne.png")` }} />
+      </Box>
+    ),
+    (
+      <Box className="student-image-container">
+        <Box className="student-image" sx={{ backgroundImage: `url("/images/studentTwo.png")` }} />
+      </Box>
+    ),
+    (
+      <Box className="student-image-container">
+        <Box className="student-image" sx={{ backgroundImage: `url("/images/studentThree.png")` }} />
+      </Box>
+    )
   ];
 
   return (
