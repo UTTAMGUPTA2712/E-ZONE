@@ -15,9 +15,10 @@ const QuizPage = () => {
   const [quizStarted, setQuizStarted] = useState(false);
   const [quizCompleted, setQuizCompleted] = useState(false);
   const [score, setScore] = useState(0);
-  
+
   const quizzes = useAppSelector((state) => state.quiz.quizzes);
   const user = useAppSelector((state) => state.auth.user);
+  const userEnrollments = useAppSelector((state) => state.enrollment.userEnrollments);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -25,6 +26,7 @@ const QuizPage = () => {
 
   const courseId = searchParams?.get('courseId');
   const availableQuiz = quizzes.find(quiz => quiz.courseId === courseId);
+  const isApproved = userEnrollments.some(e => e.courseId === courseId && e.status === 'approved');
 
   // Mock questions for demonstration
   const mockQuestions = [
@@ -106,12 +108,12 @@ const QuizPage = () => {
         correctAnswers++;
       }
     });
-    
+
     const finalScore = (correctAnswers / mockQuestions.length) * 100;
     setScore(finalScore);
     setQuizCompleted(true);
     setQuizStarted(false);
-    
+
     showNotification(`Quiz completed! Your score: ${finalScore.toFixed(1)}%`, 'success');
   };
 
@@ -128,6 +130,19 @@ const QuizPage = () => {
       <Box sx={{ pt: 10, px: 4, textAlign: 'center' }}>
         <Typography variant="h5" color="error">
           No quiz available for this course yet.
+        </Typography>
+        <Button variant="contained" onClick={() => router.push('/courses')} sx={{ mt: 2 }}>
+          Back to Courses
+        </Button>
+      </Box>
+    );
+  }
+
+  if (!isApproved) {
+    return (
+      <Box sx={{ pt: 10, px: 4, textAlign: 'center' }}>
+        <Typography variant="h5" color="error">
+          Your enrollment for this course is not approved yet. Please wait for admin approval.
         </Typography>
         <Button variant="contained" onClick={() => router.push('/courses')} sx={{ mt: 2 }}>
           Back to Courses
@@ -203,8 +218,8 @@ const QuizPage = () => {
             <Typography variant="h5">
               Question {currentQuestion + 1} of {mockQuestions.length}
             </Typography>
-            <Chip 
-              label={formatTime(timeLeft)} 
+            <Chip
+              label={formatTime(timeLeft)}
               color={timeLeft < 300 ? 'error' : 'primary'}
               variant="outlined"
             />
@@ -230,9 +245,9 @@ const QuizPage = () => {
                   value={index.toString()}
                   control={<Radio />}
                   label={option}
-                  sx={{ 
-                    mb: 1, 
-                    p: 1, 
+                  sx={{
+                    mb: 1,
+                    p: 1,
                     border: '1px solid transparent',
                     borderRadius: 1,
                     '&:hover': { bgcolor: 'grey.50' },
@@ -248,29 +263,29 @@ const QuizPage = () => {
 
           {/* Navigation */}
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Button 
-              variant="outlined" 
+            <Button
+              variant="outlined"
               onClick={handlePreviousQuestion}
               disabled={currentQuestion === 0}
             >
               Previous
             </Button>
-            
+
             <Typography variant="body2" color="text.secondary">
               {Object.keys(answers).length} of {mockQuestions.length} answered
             </Typography>
 
             {currentQuestion === mockQuestions.length - 1 ? (
-              <Button 
-                variant="contained" 
+              <Button
+                variant="contained"
                 onClick={handleSubmitQuiz}
                 color="success"
               >
                 Submit Quiz
               </Button>
             ) : (
-              <Button 
-                variant="contained" 
+              <Button
+                variant="contained"
                 onClick={handleNextQuestion}
               >
                 Next

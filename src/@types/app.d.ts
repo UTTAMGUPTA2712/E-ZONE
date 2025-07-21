@@ -14,3 +14,9 @@ interface FormHandle {
     submitForm: () => void;
     resetForm: () => void;
 }
+
+enum UserRole {
+    Admin = 'admin',
+    User = 'user',
+    Student = 'student'
+}

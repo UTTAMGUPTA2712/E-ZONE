@@ -2,6 +2,7 @@ import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { database } from 'src/libs';
 import { db, firebaseApp } from 'src/config/firebase';
+import { UserRole } from '../../libs/roles';
 
 const provider = new GoogleAuthProvider();
 const auth = getAuth(firebaseApp);
@@ -18,6 +19,7 @@ export const GoogleLogin = async () => {
                 name: result.user.displayName,
                 photo: result.user.photoURL,
                 phoneNumber: result.user.phoneNumber,
+                role: UserRole.User,
             };
             const response = await setDoc(userDocRef, sendingdata);
             console.log('response: ', response);

@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-indent-props */
 /* eslint-disable react/jsx-indent */
 import { AppBar, Avatar, Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { AdminPanelSettings, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School, MenuBook } from '@mui/icons-material';
 import { GoogleLogin } from 'src/utils';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
@@ -14,6 +14,7 @@ export const Header = () => {
     const dispatch = useAppDispatch();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const router = useRouter();
+    const pathname = usePathname();
 
     const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
@@ -24,23 +25,33 @@ export const Header = () => {
     };
 
     return (
-        <AppBar sx={{ background: '#00000000', boxShadow: 'none' }} position="fixed">
+        <AppBar sx={{ background: '#01579B', boxShadow: 'none' }} position="fixed">
             <Toolbar>
-                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'black' }}>
+                <Typography justifyContent="center" alignItems="center" title="home" onClick={() => router.push('/')} variant="h6" component="div" sx={{ flexGrow: 1, cursor: 'pointer', color: 'white' }}>
                     <School sx={{ mr: 1 }} />
                     E-Zone
                 </Typography>
                 {user && (
-                    <IconButton onClick={() => router.push('/courses')}>
-                        <MenuBook titleAccess="Courses" fontSize="large" sx={{ color: 'white' }} />
+                    <IconButton onClick={() => router.push('/courses')} sx={{ color: pathname.startsWith('/courses') ? 'yellow' : 'white' }}>
+                        <MenuBook titleAccess="Courses" fontSize="large" />
                     </IconButton>
                 )}
-                <IconButton onClick={() => router.push('/about')}>
-                    <Info titleAccess="About Us" fontSize="large" sx={{ color: 'white' }} />
+                <IconButton onClick={() => router.push('/about')} sx={{ color: pathname.startsWith('/about') ? 'yellow' : 'white' }}>
+                    <Info titleAccess="About Us" fontSize="large" />
                 </IconButton>
-                {user?.title === process.env.REACT_APP_ADMIN_KEY && (
-                    <IconButton onClick={() => router.push('/admin')}>
-                        <AdminPanelSettings titleAccess="Admin Panel" fontSize="large" sx={{ color: 'white' }} />
+                {user && (
+                    <Button
+                        variant={pathname.startsWith('/profile') ? 'contained' : 'text'}
+                        color={pathname.startsWith('/profile') ? 'secondary' : 'inherit'}
+                        onClick={() => router.push('/profile')}
+                        sx={{ ml: 1, color: pathname.startsWith('/profile') ? 'white' : 'white', background: pathname.startsWith('/profile') ? '#ff9800' : 'none' }}
+                    >
+                        Profile
+                    </Button>
+                )}
+                {user?.role === 'admin' && (
+                    <IconButton onClick={() => router.push('/admin')} sx={{ color: pathname.startsWith('/admin') ? 'yellow' : 'white' }}>
+                        <AdminPanelSettings titleAccess="Admin Panel" fontSize="large" />
                     </IconButton>
                 )}
                 {

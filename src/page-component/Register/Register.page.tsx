@@ -6,6 +6,7 @@ import { useAppDispatch, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
 import { SetDocument } from 'src/utils';
 import { database } from 'src/libs';
+import { UserRole } from '../../libs/roles';
 
 import './Register.styles.scss';
 
@@ -30,7 +31,7 @@ const RegisterPage = () => {
         name: formdata.name,
         email: formdata.email,
         password: formdata.password, // In production, this should be hashed
-        role: 'student',
+        role: UserRole.User, // Default role is now from enum
         createdAt: new Date().toISOString()
       };
 
