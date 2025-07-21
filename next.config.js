@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    appDir: true,
-  },
   images: {
     domains: ['letsenhance.io', 'cdn.pixabay.com', 'images.ctfassets.net'],
   },

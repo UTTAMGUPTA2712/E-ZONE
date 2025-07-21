@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAppSelector } from 'src/hooks';
-import HomePage from 'src/pages/Home/Home.page';
+import HomePage from 'src/page-component/Home/Home.page';
 import { BaseLayout } from 'src/layouts';
 
 export default function Home() {

@@ -25,7 +25,7 @@ const persistReduce = persistReducer(configDetail, rootReducer);
 
 export const store = configureStore({
   reducer: persistReduce,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(thunk)
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware()
 });
 
 export type RootState = ReturnType<typeof store.getState>

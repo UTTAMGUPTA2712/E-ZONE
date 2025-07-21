@@ -2,10 +2,10 @@
 /* eslint-disable react/jsx-indent */
 import { Add, Google, Instagram, LinkedIn, Menu } from '@mui/icons-material';
 import { AppBar, Box, IconButton, Stack, Toolbar } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+// Removed useNavigate, not needed for current navigation (window.open is used)
 
 export const Footer = () => {
-    const navigate = useNavigate();
+    // No need for navigate, not used
     return (
         <Stack id="contact" direction="row" alignItems="center" sx={{ minHeight: '80px', background: '#0f0f0f', color: '#f0f0f0' }}>
             <Box sx={{ flexGrow: 1 }}>

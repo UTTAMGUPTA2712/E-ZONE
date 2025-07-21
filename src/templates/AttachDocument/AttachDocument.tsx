@@ -82,21 +82,21 @@ export const AttachDocument = (props: AttachDocumentProps) => {
           <Box className={`${cardShape}-card`} key={document.name}>
             <img src={URL.createObjectURL(document)} alt={document.name} />
             {removable && (
-            <IconButton className="remove-button" onClick={() => removeDocument(index)}>
-              <Close sx={{ fontSize: '1rem' }} />
-            </IconButton>
-        )}
+              <IconButton className="remove-button" onClick={() => removeDocument(index)}>
+                <Close sx={{ fontSize: '1rem' }} />
+              </IconButton>
+            )}
           </Box>
-    ))}
+        ))}
         {attachDocument.length < maxImages && (
-        <Box className={`${cardShape}-card upload-list-box`} {...getRootProps()}>
-          <UploadFile />
-          <VisuallyHiddenInput {...getInputProps()} />
-        </Box>
-    )}
+          <Box className={`${cardShape}-card upload-list-box`} {...getRootProps()}>
+            <UploadFile />
+            <VisuallyHiddenInput {...getInputProps()} />
+          </Box>
+        )}
       </Stack>
     );
-}
+  }
   return (
     <Box sx={{ ...sx }}>
       <Box id="attach-document-input" {...getRootProps()}>
@@ -111,12 +111,12 @@ export const AttachDocument = (props: AttachDocumentProps) => {
           <Box key={document.name} style={{ display: 'inline-block', position: 'relative' }}>
             <img src={URL.createObjectURL(document)} alt={document.name} style={{ width: '100px', height: '100px' }} />
             {removable && (
-            <IconButton onClick={() => removeDocument(index)} style={{ position: 'absolute', right: 0, top: 0 }}>
-              <Close />
-            </IconButton>
-          )}
+              <IconButton onClick={() => removeDocument(index)} style={{ position: 'absolute', right: 0, top: 0 }}>
+                <Close />
+              </IconButton>
+            )}
           </Box>
-      ))}
+        ))}
       </Stack>
     </Box>
   );

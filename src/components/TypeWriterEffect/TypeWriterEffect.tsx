@@ -12,7 +12,7 @@ export const TypeWriterEffectComponent = (props: TypeWriterEffectProps) => {
     const [visibleLength, setVisibleLength] = React.useState<number>(0);
 
     useEffect(() => {
-        let interval: NodeJS.Timer;
+        let interval: ReturnType<typeof setInterval> | undefined;
         if (visibleLength < text[current].length) {
             interval = setInterval(() => {
                 setVisibleLength((prev) => prev + 1);
@@ -24,15 +24,15 @@ export const TypeWriterEffectComponent = (props: TypeWriterEffectProps) => {
             }, 2000);
         }
         return () => {
-            clearInterval(interval);
+            if (interval) clearInterval(interval);
         };
     }, [current, text, visibleLength]);
 
     return (
-      <div className="type-writer-effect">
-        <div className="type-writer-effect__text">
-          {text[current].substring(0, visibleLength)}
+        <div className="type-writer-effect">
+            <div className="type-writer-effect__text">
+                {text[current].substring(0, visibleLength)}
+            </div>
         </div>
-      </div>
     );
 };
