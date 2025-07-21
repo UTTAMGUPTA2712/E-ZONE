@@ -3,6 +3,7 @@ import { Box, SxProps, Theme } from '@mui/material';
 import { ReactNode, useEffect, useState } from 'react';
 
 import './Carousal.styles.scss';
+import { TypeWriterEffectComponent } from '../TypeWriterEffect';
 
 interface NavigationButtonPropsType {
     nextButtonText?: string;
@@ -43,6 +44,12 @@ export const Carousal = (props: CarousalProps) => {
     return (
         <Box className={`carousal ${className}`} sx={sx}>
             <Box className="carousal__container">
+                {(title || description) && (
+                    <Box className="carousal__header">
+                        {title && <h2 className="carousal__title">{title}</h2>}
+                        {description && <TypeWriterEffectComponent className="carousal__description" text={[description]} />}
+                    </Box>
+                )}
                 {
                     carousalList.map((item) => {
                         if (customPanel) return <Box className={`carousal__slide ${current === carousalList.indexOf(item) ? 'active' : ''}`}>{item}</Box>;

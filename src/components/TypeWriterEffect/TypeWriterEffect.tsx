@@ -5,10 +5,11 @@ import './TypeWriterEffect.styles.scss';
 
 interface TypeWriterEffectProps {
     text: string[];
+    className?: string;
 }
 
 export const TypeWriterEffectComponent = (props: TypeWriterEffectProps) => {
-    const { text } = props;
+    const { text, className } = props;
     const [current, setCurrent] = React.useState<number>(0);
     const [visibleLength, setVisibleLength] = React.useState<number>(0);
 
@@ -31,7 +32,7 @@ export const TypeWriterEffectComponent = (props: TypeWriterEffectProps) => {
 
     return (
         <div className="type-writer-effect">
-            <div className="type-writer-effect__text">
+            <div className={`type-writer-effect__text ${className}`}>
                 {text[current].substring(0, visibleLength)}
             </div>
         </div>
