@@ -1,1 +1,21 @@
-{}
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/About/About.page": "pages/About/About.page.js",
+  "/About": "pages/About.js",
+  "/Admin/Admin.page": "pages/Admin/Admin.page.js",
+  "/Admin": "pages/Admin.js",
+  "/Authentication/Authentication.page": "pages/Authentication/Authentication.page.js",
+  "/Authentication": "pages/Authentication.js",
+  "/Error/Error.page": "pages/Error/Error.page.js",
+  "/Error": "pages/Error.js",
+  "/Home/Home.page": "pages/Home/Home.page.js",
+  "/Home": "pages/Home.js",
+  "/Register/Register.page": "pages/Register/Register.page.js",
+  "/Register": "pages/Register.js",
+  "/Student/Student.page": "pages/Student/Student.page.js",
+  "/Student": "pages/Student.js",
+  "/StudentId/StudentId.page": "pages/StudentId/StudentId.page.js",
+  "/StudentId": "pages/StudentId.js",
+  "/_document": "pages/_document.js"
+}
