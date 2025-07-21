@@ -1,6 +1,6 @@
+"use client";
 import { useEffect } from 'react';
 import NProgress from 'nprogress';
-// import { Box, CircularProgress } from '@mui/material';
 
 import './Loader.styles.scss';
 import { Box } from '@mui/material';

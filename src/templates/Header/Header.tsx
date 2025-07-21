@@ -1,5 +1,6 @@
 /* eslint-disable react/jsx-indent-props */
 /* eslint-disable react/jsx-indent */
+"use client";
 import { AppBar, Avatar, Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Typography } from '@mui/material';
 import { useRouter, usePathname } from 'next/navigation';
 import { AdminPanelSettings, Info, KeyboardArrowDown, KeyboardArrowUp, Logout, School, MenuBook } from '@mui/icons-material';

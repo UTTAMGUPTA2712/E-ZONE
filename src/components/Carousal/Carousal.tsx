@@ -1,11 +1,10 @@
-/* eslint-disable consistent-return */
-/* eslint-disable react/jsx-indent */
+"use client";
 import { Box, SxProps, Theme } from '@mui/material';
 import { ReactNode, useEffect, useState } from 'react';
 
 import './Carousal.styles.scss';
 
-interface NavigationButtonPropsType{
+interface NavigationButtonPropsType {
     nextButtonText?: string;
     prevButtonText?: string;
     nextButton?: React.ReactNode;
@@ -14,10 +13,12 @@ interface NavigationButtonPropsType{
 }
 
 interface CarousalProps {
+    title?: string;
+    description?: string;
     carousalList: Array<ReactNode | string>;
     hideNavigationButton?: boolean;
     hideDots?: boolean;
-    navigationButtonType?:'default'|'block'|'icon';
+    navigationButtonType?: 'default' | 'block' | 'icon';
     navigationButtonProps?: NavigationButtonPropsType;
     sx?: SxProps<Theme>;
     className?: string;
@@ -27,7 +28,7 @@ interface CarousalProps {
 }
 
 export const Carousal = (props: CarousalProps) => {
-    const { carousalList, sx, className = '', hideNavigationButton = false, hideDots = false, navigationButtonType = 'default', navigationButtonProps = { nextButtonText: 'Next', prevButtonText: 'Prev' }, autoPlay = false, autoPlaySpeed = 5000, customPanel = false } = props;
+    const { title, description, carousalList, sx, className = '', hideNavigationButton = false, hideDots = false, navigationButtonType = 'default', navigationButtonProps = { nextButtonText: 'Next', prevButtonText: 'Prev' }, autoPlay = false, autoPlaySpeed = 5000, customPanel = false } = props;
     const [current, setCurrent] = useState(0);
 
     useEffect(() => {
@@ -42,13 +43,13 @@ export const Carousal = (props: CarousalProps) => {
     return (
         <Box className={`carousal ${className}`} sx={sx}>
             <Box className="carousal__container">
-                    {
-                        carousalList.map((item) => {
+                {
+                    carousalList.map((item) => {
                         if (customPanel) return <Box className={`carousal__slide ${current === carousalList.indexOf(item) ? 'active' : ''}`}>{item}</Box>;
                         return (<Box className={`carousal__slide ${current === carousalList.indexOf(item) ? 'active' : ''}`} sx={{ backgroundImage: `url('${item}')` }} />);
-                        })
-                    }
-                    {!hideNavigationButton
+                    })
+                }
+                {!hideNavigationButton
                     && (
                         <>
                             <Box className={`carousal__prev ${navigationButtonType}`} sx={navigationButtonProps.navigationButtonSx} onClick={() => setCurrent((pre) => (pre - 1 + carousalList.length) % carousalList.length)}>
@@ -58,23 +59,23 @@ export const Carousal = (props: CarousalProps) => {
                                 {navigationButtonProps.nextButton || navigationButtonProps.nextButtonText}
                             </Box>
                         </>
-                )}
+                    )}
             </Box>
             {!hideDots && (
                 <Box className="carousal__dots">
                     {
                         carousalList.map((_, index) => (
                             <Box
-                              onClick={() => setCurrent(index)}
-                              className={`carousal__dot ${current === index ? 'active' : ''}`}
-                              sx={{
-                                backgroundColor: index === 0 ? 'black' : 'white',
-                            }}
+                                onClick={() => setCurrent(index)}
+                                className={`carousal__dot ${current === index ? 'active' : ''}`}
+                                sx={{
+                                    backgroundColor: index === 0 ? 'black' : 'white',
+                                }}
                             />
                         ))
                     }
                 </Box>
-                )}
+            )}
         </Box>
     );
 };

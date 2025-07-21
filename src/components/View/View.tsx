@@ -1,5 +1,6 @@
-import { ExpandLess, ExpandMore, StarBorder } from '@mui/icons-material';
-import { Card, CardActionArea, CardMedia, CardContent, Typography, Avatar, ListItem, ListItemAvatar, ListItemText, Button, ListItemButton, Collapse, List, ListItemIcon, CardActions, Paper } from '@mui/material';
+"use client";
+import { ExpandLess, ExpandMore } from '@mui/icons-material';
+import { Card, CardContent, Typography, Button, ListItemButton, Collapse, List, ListItemIcon, CardActions, ListItemText } from '@mui/material';
 import React, { useState } from 'react';
 
 import './View.styles.scss';

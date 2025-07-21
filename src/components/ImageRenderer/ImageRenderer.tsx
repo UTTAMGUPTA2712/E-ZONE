@@ -1,3 +1,4 @@
+"use client";
 import { Avatar } from '@mui/material';
 import React, { useCallback, useEffect } from 'react';
 import { GetFile } from 'src/utils';

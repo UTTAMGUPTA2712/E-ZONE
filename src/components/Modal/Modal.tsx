@@ -1,5 +1,4 @@
-/* eslint-disable react/jsx-indent-props */
-/* eslint-disable react/jsx-indent */
+"use client";
 import { Close, OpenInNew } from '@mui/icons-material';
 import { IconButton, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button, AppBar, Toolbar, Typography } from '@mui/material';
 import { useState } from 'react';
