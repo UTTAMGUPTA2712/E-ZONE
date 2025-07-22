@@ -50,7 +50,10 @@ const AdminRegisterStudentPage = () => {
                 photo: `applications/${fileName}`
             };
 
-            await dispatch(AdminSubmitApplication(applicationData));
+            const result = await dispatch(AdminSubmitApplication(applicationData));
+            if (AdminSubmitApplication.rejected.match(result)) {
+                throw new Error(result.payload as string);
+            }
             formRef.current?.resetForm();
             setFormData({});
             setAttachedPhotos([]);

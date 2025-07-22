@@ -25,7 +25,10 @@ const AuthenticationPage = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const handleForm = async (formdata: any) => {
-    await dispatch(Login(formdata));
+    const result = await dispatch(Login(formdata));
+    if (Login.fulfilled.match(result)) {
+      showNotification('Login Successful', 'success');
+    }
   };
   
   const handleLogin = async () => {

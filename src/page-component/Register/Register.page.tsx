@@ -44,7 +44,10 @@ const RegisterPage = () => {
         throw new Error('Passwords do not match!');
       }
       
-      await dispatch(SignUp(formdata));
+      const result = await dispatch(SignUp(formdata));
+      if (SignUp.rejected.match(result)) {
+        throw new Error(result.payload as string);
+      }
       signUpFormRef.current?.resetForm();
       setSignUpForm({});
       showNotification('Account created successfully! Please login to continue.', 'success');
@@ -78,7 +81,10 @@ const RegisterPage = () => {
         photo: `applications/${fileName}`
       };
 
-      await dispatch(SubmitApplication(applicationData));
+      const result = await dispatch(SubmitApplication(applicationData));
+      if (SubmitApplication.rejected.match(result)) {
+        throw new Error(result.payload as string);
+      }
       applicationFormRef.current?.resetForm();
       setApplicationForm({});
       setAttachedPhotos([]);
@@ -93,7 +99,10 @@ const RegisterPage = () => {
   const handleForgotPassword = async (formdata: any) => {
     try {
       setLoading(true);
-      await dispatch(ForgotPassword(formdata));
+      const result = await dispatch(ForgotPassword(formdata));
+      if (ForgotPassword.rejected.match(result)) {
+        throw new Error(result.payload as string);
+      }
       forgotPasswordFormRef.current?.resetForm();
       setForgotPasswordForm({});
       showNotification('New password sent to your email!', 'success');

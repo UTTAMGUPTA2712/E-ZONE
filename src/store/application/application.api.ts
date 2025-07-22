@@ -1,8 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { database, indexDbKeys } from 'src/libs';
-import { GetDocuments, SetDocument, addIndexValue, getIndexValue, GetDocument } from 'src/utils';
-import { sendApplicationStatusEmail } from 'src/utils/email';
-import { UserRole } from 'src/libs/roles';
+import { database } from 'src/libs';
+import { GetDocuments } from 'src/utils';
 
 export const GetApplications = createAsyncThunk('application/getApplications', async () => {
     const { result, error } = await GetDocuments(database.application);
@@ -10,103 +8,90 @@ export const GetApplications = createAsyncThunk('application/getApplications', a
     return result;
 });
 
-export const SubmitApplication = createAsyncThunk('application/submitApplication', async (data: any) => {
-    const currentYear = new Date().getFullYear();
-    const indexKey = indexDbKeys[database.application as keyof typeof indexDbKeys];
-    const { result: index } = await getIndexValue(indexKey);
-    const uuid = `APP${currentYear}${String(index + 1).padStart(4, '0')}`;
-    const createdAt = new Date().toISOString();
-    
-    const applicationData = {
-        ...data,
-        uuid,
-        createdAt,
-        status: 'pending',
-        submittedBy: 'user'
-    };
-    
-    const result = await SetDocument(database.application as IndexDbKeysType, applicationData, uuid);
-    await addIndexValue(indexKey);
-    return result;
+export const SubmitApplication = createAsyncThunk('application/submitApplication', async (data: any, { rejectWithValue }) => {
+    try {
+        const response = await fetch('/api/applications/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return rejectWithValue(result.error);
+        }
+
+        return result;
+    } catch (error) {
+        return rejectWithValue('Failed to submit application. Please try again.');
+    }
 });
 
-export const AdminSubmitApplication = createAsyncThunk('application/adminSubmitApplication', async (data: any) => {
-    const currentYear = new Date().getFullYear();
-    const indexKey = indexDbKeys[database.application as keyof typeof indexDbKeys];
-    const { result: index } = await getIndexValue(indexKey);
-    const uuid = `APP${currentYear}${String(index + 1).padStart(4, '0')}`;
-    const createdAt = new Date().toISOString();
-    
-    const applicationData = {
-        ...data,
-        uuid,
-        createdAt,
-        status: 'pending',
-        submittedBy: 'admin'
-    };
-    
-    const result = await SetDocument(database.application as IndexDbKeysType, applicationData, uuid);
-    await addIndexValue(indexKey);
-    return result;
+export const AdminSubmitApplication = createAsyncThunk('application/adminSubmitApplication', async (data: any, { rejectWithValue }) => {
+    try {
+        const response = await fetch('/api/applications/admin-submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return rejectWithValue(result.error);
+        }
+
+        return result;
+    } catch (error) {
+        return rejectWithValue('Failed to submit application. Please try again.');
+    }
 });
 
-export const ApproveApplication = createAsyncThunk('application/approveApplication', async (application: any) => {
-    // Update application status
-    const updatedApplication = { ...application, status: 'approved', approvedAt: new Date().toISOString() };
-    await SetDocument(database.application as IndexDbKeysType, updatedApplication, application.uuid);
-    
-    // Check if user exists
-    const { result: existingUser } = await GetDocument(database.user, application.email);
-    
-    const userData = {
-        email: application.email,
-        name: application.studentName,
-        role: UserRole.Student,
-        applicationId: application.uuid,
-        profile: {
-            studentName: application.studentName,
-            fatherName: application.fatherName,
-            motherName: application.motherName,
-            dob: application.dob,
-            gender: application.gender,
-            qualification: application.qualification,
-            category: application.category,
-            state: application.state,
-            district: application.district,
-            address: application.address,
-            pincode: application.pincode,
-            phone: application.phone,
-            photo: application.photo
-        },
-        createdAt: existingUser?.createdAt || new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    };
-    
-    // Create or update user
-    await SetDocument(database.user as IndexDbKeysType, userData, application.email);
-    
-    // Send approval email
-    await sendApplicationStatusEmail(
-        application.email,
-        application.studentName,
-        'approved',
-        application.uuid
-    );
-    
-    return updatedApplication;
+export const ApproveApplication = createAsyncThunk('application/approveApplication', async (application: any, { rejectWithValue }) => {
+    try {
+        const response = await fetch('/api/applications/approve', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(application),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return rejectWithValue(result.error);
+        }
+
+        return result;
+    } catch (error) {
+        return rejectWithValue('Failed to approve application. Please try again.');
+    }
 });
 
-export const RejectApplication = createAsyncThunk('application/rejectApplication', async (application: any) => {
-    const updatedApplication = { ...application, status: 'rejected', rejectedAt: new Date().toISOString() };
-    await SetDocument(database.application as IndexDbKeysType, updatedApplication, application.uuid);
-    
-    // Send rejection email
-    await sendApplicationStatusEmail(
-        application.email,
-        application.studentName,
-        'rejected',
-        application.uuid
-    );
-    
-    return updatedApplication;
+export const RejectApplication = createAsyncThunk('application/rejectApplication', async (application: any, { rejectWithValue }) => {
+    try {
+        const response = await fetch('/api/applications/reject', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(application),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return rejectWithValue(result.error);
+        }
+
+        return result;
+    } catch (error) {
+        return rejectWithValue('Failed to reject application. Please try again.');
+    }
 });

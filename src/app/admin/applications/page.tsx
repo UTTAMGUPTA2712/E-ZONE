@@ -29,19 +29,25 @@ const AdminApplicationsPage = () => {
 
     const handleApprove = async (application: any) => {
         try {
-            await dispatch(ApproveApplication(application));
+            const result = await dispatch(ApproveApplication(application));
+            if (ApproveApplication.rejected.match(result)) {
+                throw new Error(result.payload as string);
+            }
             showNotification('Application approved successfully!', 'success');
         } catch (error) {
-            showNotification('Failed to approve application', 'error');
+            showNotification((error as Error).message, 'error');
         }
     };
 
     const handleReject = async (application: any) => {
         try {
-            await dispatch(RejectApplication(application));
+            const result = await dispatch(RejectApplication(application));
+            if (RejectApplication.rejected.match(result)) {
+                throw new Error(result.payload as string);
+            }
             showNotification('Application rejected', 'info');
         } catch (error) {
-            showNotification('Failed to reject application', 'error');
+            showNotification((error as Error).message, 'error');
         }
     };
 
