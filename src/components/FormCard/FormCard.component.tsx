@@ -4,7 +4,6 @@
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Stack, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 
-import { GetFile } from 'src/utils';
 
 interface FormCardProps {
     data: { [key: string]: string }
@@ -14,13 +13,8 @@ export const FormCardComponent = (props: FormCardProps) => {
     const { data, image } = props;
     const [url, setUrl] = useState<string | undefined>(undefined);
 
-    const GetUrl = async () => {
-        const result = await GetFile(image || '');
-        setUrl(result);
-    };
-
     useEffect(() => {
-        GetUrl();
+        setUrl(image);
     }, [image]);
 
     return (

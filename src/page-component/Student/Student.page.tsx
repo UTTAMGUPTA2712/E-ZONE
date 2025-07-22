@@ -4,7 +4,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FormComponent, ImageRenderer, Loader } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
-import { GetFile, SaveFile } from 'src/utils';
 
 import './Student.styles.scss';
 import { AttachDocument } from 'src/templates';
@@ -81,7 +80,7 @@ const StudentPage = () => {
                       )}
                     >
                       <ListItemAvatar>
-                        <ImageRenderer alt={student.name} src={student.image} />
+                        <ImageRenderer alt={student.name} src={student.image || student.photo} />
                       </ListItemAvatar>
                       <ListItemText
                         primary={student?.name}

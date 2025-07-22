@@ -4,13 +4,12 @@ import { useParams, useRouter } from 'next/navigation';
 import { CertificateComponent, Modal } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
-import { GetFile, SaveFile } from 'src/utils';
+import { downloadPdf } from 'src/libs/helper';
 
 import './StudentId.styles.scss';
 import { AttachDocument } from 'src/templates';
 import { Email, HolidayVillage, Home, LocationCity, PersonPinCircle, Phone, Refresh, Search, Visibility } from '@mui/icons-material';
 import { GetRegister } from 'src/store';
-import { downloadPdf } from 'src/libs/helper';
 
 const StudentIdPage = () => {
   const params = useParams();
@@ -23,13 +22,12 @@ const StudentIdPage = () => {
 
   useEffect(() => {
     const fetchImage = async () => {
-      if (studentData?.image) {
-        const imageData = await GetFile(studentData?.image);
-        setImageUrl(imageData);
+      if (studentData?.photo || studentData?.image) {
+        setImageUrl(studentData?.photo || studentData?.image);
       }
     };
     fetchImage();
-  }, [studentData?.image]);
+  }, [studentData?.photo, studentData?.image]);
 
   if (!studentData) {
     showNotification('Student not found! Try refreshing the Student List', 'error');

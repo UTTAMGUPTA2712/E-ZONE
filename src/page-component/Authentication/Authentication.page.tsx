@@ -5,7 +5,7 @@ import { FormComponent, Loader } from 'src/components';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { database, loginFormFields } from 'src/libs';
 import { clearError, Login, logUser } from 'src/store';
-import { GoogleLogin, SaveFile, SetDocument } from 'src/utils';
+import { GoogleLogin, SetDocument } from 'src/utils';
 
 import './Authentication.styles.scss';
 import { Google, School } from '@mui/icons-material';
@@ -30,7 +30,7 @@ const AuthenticationPage = () => {
       showNotification('Login Successful', 'success');
     }
   };
-  
+
   const handleLogin = async () => {
     try {
       const data = await GoogleLogin();
@@ -41,9 +41,9 @@ const AuthenticationPage = () => {
       showNotification('Login Failed', 'error');
     }
   };
-  
+
   useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearError()); } }, [error]);
-  
+
   useEffect(() => {
     if (user) {
       if (user.role === 'admin') {
@@ -57,8 +57,8 @@ const AuthenticationPage = () => {
   }, [user, router]);
 
   return (
-    <Box sx={{ 
-      minHeight: '100vh', 
+    <Box sx={{
+      minHeight: '100vh',
       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       display: 'flex',
       alignItems: 'center',
@@ -66,10 +66,10 @@ const AuthenticationPage = () => {
     }}>
       {loading && <Loader />}
       <Container maxWidth="sm">
-        <Paper 
+        <Paper
           elevation={24}
-          sx={{ 
-            p: { xs: 3, md: 5 }, 
+          sx={{
+            p: { xs: 3, md: 5 },
             borderRadius: 4,
             background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(20px)',
@@ -78,12 +78,12 @@ const AuthenticationPage = () => {
         >
           {/* Header */}
           <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <Box sx={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
+            <Box sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
               justifyContent: 'center',
-              width: 80, 
-              height: 80, 
+              width: 80,
+              height: 80,
               borderRadius: '50%',
               background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
               mb: 2
@@ -101,17 +101,17 @@ const AuthenticationPage = () => {
 
           {/* Login Form */}
           <Stack spacing={3}>
-            <FormComponent 
-              className="form-wrapper" 
-              buttonText="Sign In" 
-              buttonFullwidth 
-              fields={loginFormFields} 
-              formData={formData} 
-              setformData={(data) => { setFormData(data); handleForm(data); }} 
+            <FormComponent
+              className="form-wrapper"
+              buttonText="Sign In"
+              buttonFullwidth
+              fields={loginFormFields}
+              formData={formData}
+              setformData={(data) => { setFormData(data); handleForm(data); }}
             />
-            
+
             <Box sx={{ position: 'relative', textAlign: 'center' }}>
-              <Typography variant="body2" sx={{ 
+              <Typography variant="body2" sx={{
                 color: 'text.secondary',
                 backgroundColor: 'white',
                 px: 2,
@@ -120,7 +120,7 @@ const AuthenticationPage = () => {
               }}>
                 or continue with
               </Typography>
-              <Box sx={{ 
+              <Box sx={{
                 position: 'absolute',
                 top: '50%',
                 left: 0,
@@ -131,12 +131,12 @@ const AuthenticationPage = () => {
               }} />
             </Box>
 
-            <Button 
-              fullWidth 
+            <Button
+              fullWidth
               onClick={handleLogin}
               variant="outlined"
               size="large"
-              sx={{ 
+              sx={{
                 borderColor: '#4285F4',
                 color: '#4285F4',
                 py: 1.5,
@@ -154,8 +154,8 @@ const AuthenticationPage = () => {
             <Box sx={{ textAlign: 'center', mt: 3 }}>
               <Typography variant="body2" color="text.secondary">
                 Don't have an account?{' '}
-                <Button 
-                  variant="text" 
+                <Button
+                  variant="text"
                   onClick={() => router.push('/register')}
                   sx={{ textTransform: 'none', p: 0, minWidth: 'auto', fontWeight: 600 }}
                 >

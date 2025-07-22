@@ -15,8 +15,8 @@ interface AttachDocumentProps {
   cardShape?: 'square' | 'round';
   removable: boolean;
   sx?: SxProps<Theme>,
-  attachDocument: File[];
-  setAttachDocument: React.Dispatch<React.SetStateAction<File[]>>;
+  attachDocument: string[];
+  setAttachDocument: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
 const VisuallyHiddenInput = styled('input')({
@@ -35,14 +35,13 @@ export const AttachDocument = (props: AttachDocumentProps) => {
   const { maxImages, sx = {}, design, removable, cardShape = 'square', attachDocument, setAttachDocument } = props;
   const showNotification = useNotification();
 
-  const saveFile = (files: File[]) => {
+  const saveFile = async (files: File[]) => {
     if (files && attachDocument.length + files.length > maxImages) {
       showNotification('FileLimitExceed', 'error');
     } else {
       let invalidFileType = false;
       let invalidFileSize = false;
-
-      const validFiles = files.filter((fileObj: File) => {
+      const validFiles: File[] = files.filter((fileObj: File) => {
         const fileType = fileObj.name.split('.').pop()?.toLowerCase();
         if (!FileType.includes(fileType || '')) {
           invalidFileType = true;
@@ -54,15 +53,25 @@ export const AttachDocument = (props: AttachDocumentProps) => {
         }
         return true;
       });
-
       if (invalidFileType) {
         showNotification('Only Image is Allowed!!', 'error');
       }
       if (invalidFileSize) {
         showNotification('File Size should be under 200KB!!', 'info');
       }
-
-      setAttachDocument((prevDocuments) => [...prevDocuments, ...validFiles]);
+      // Convert valid files to base64 and add to attachDocument
+      const base64Promises = validFiles.map(file => {
+        return new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            resolve(reader.result as string);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      });
+      const base64Files = await Promise.all(base64Promises);
+      setAttachDocument((prevDocuments) => [...prevDocuments, ...base64Files]);
     }
   };
 
@@ -79,8 +88,8 @@ export const AttachDocument = (props: AttachDocumentProps) => {
     return (
       <Stack id="attached-file-container" sx={{ pt: 2, ...sx }}>
         {attachDocument.map((document, index) => (
-          <Box className={`${cardShape}-card`} key={document.name}>
-            <img src={URL.createObjectURL(document)} alt={document.name} />
+          <Box className={`${cardShape}-card`} key={index}>
+            <img src={document} alt={`uploaded-${index}`} />
             {removable && (
               <IconButton className="remove-button" onClick={() => removeDocument(index)}>
                 <Close sx={{ fontSize: '1rem' }} />
@@ -108,8 +117,8 @@ export const AttachDocument = (props: AttachDocumentProps) => {
       </Box>
       <Stack id="attached-file-container" sx={{ pt: 2 }}>
         {attachDocument.map((document, index) => (
-          <Box key={document.name} style={{ display: 'inline-block', position: 'relative' }}>
-            <img src={URL.createObjectURL(document)} alt={document.name} style={{ width: '100px', height: '100px' }} />
+          <Box key={index} style={{ display: 'inline-block', position: 'relative' }}>
+            <img src={document} alt={`uploaded-${index}`} style={{ width: '100px', height: '100px' }} />
             {removable && (
               <IconButton onClick={() => removeDocument(index)} style={{ position: 'absolute', right: 0, top: 0 }}>
                 <Close />

@@ -1,7 +1,6 @@
 "use client";
 import { Avatar } from '@mui/material';
 import React, { useCallback, useEffect } from 'react';
-import { GetFile } from 'src/utils';
 
 interface ImageRendererProps {
   src: string;
@@ -10,13 +9,8 @@ interface ImageRendererProps {
 export const ImageRenderer = (props: ImageRendererProps) => {
   const { src, alt } = props;
   const [imageURL, setImageURL] = React.useState<string>();
-  const setFIleSetting = async () => {
-    const response = await GetFile(src);
-    console.log('it ran');
-    setImageURL(response);
-  };
   useEffect(() => {
-    setFIleSetting();
+    setImageURL(src);
   }, [src]);
   return (
     <Avatar src={imageURL} alt={alt}>

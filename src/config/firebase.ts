@@ -3,7 +3,6 @@ import { initializeApp } from 'firebase/app';
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 import { getFirestore } from 'firebase/firestore';
-import { getStorage, ref } from 'firebase/storage';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -18,5 +17,3 @@ const firebaseConfig = {
 // Initialize Firebase
 export const firebaseApp = initializeApp(firebaseConfig);
 export const db = getFirestore(firebaseApp);
-export const firebaseStorage = getStorage(firebaseApp, process.env.NEXT_PUBLIC_REACT_APP_FIRESTROE_STORAGE_PATH);
-export const firebaseStorageRef = ref(firebaseStorage);

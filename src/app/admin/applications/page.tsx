@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector, useNotification } from 'src/hooks';
 import { GetApplications, ApproveApplication, RejectApplication } from 'src/store/application';
 import { CheckCircle, Cancel, Person, Email, Phone, LocationOn } from '@mui/icons-material';
-import { GetFile } from 'src/utils';
 
 const AdminApplicationsPage = () => {
     const applications = useAppSelector((state) => state.application.applications);
@@ -18,13 +17,14 @@ const AdminApplicationsPage = () => {
     }, [dispatch]);
 
     useEffect(() => {
-        // Load photo URLs
-        applications.forEach(async (app) => {
-            if (app.photo && !photoUrls[app.uuid]) {
-                const url = await GetFile(app.photo);
-                setPhotoUrls(prev => ({ ...prev, [app.uuid]: url }));
+        // No need to fetch, just use app.photo directly
+        const urls: { [key: string]: string } = {};
+        applications.forEach(app => {
+            if (app.photo) {
+                urls[app.uuid] = app.photo;
             }
         });
+        setPhotoUrls(urls);
     }, [applications]);
 
     const handleApprove = async (application: any) => {
@@ -67,7 +67,7 @@ const AdminApplicationsPage = () => {
             <Typography variant="h4" sx={{ mb: 4, textAlign: 'center' }}>
                 Student Applications
             </Typography>
-            
+
             {/* Summary Cards */}
             <Grid container spacing={2} sx={{ mb: 4 }}>
                 <Grid item xs={12} sm={4}>
@@ -114,9 +114,9 @@ const AdminApplicationsPage = () => {
                 <Grid container spacing={3}>
                     {applications.map((app) => (
                         <Grid item xs={12} md={6} lg={4} key={app.uuid}>
-                            <Card 
+                            <Card
                                 elevation={2}
-                                sx={{ 
+                                sx={{
                                     height: '100%',
                                     transition: 'transform 0.2s',
                                     '&:hover': { transform: 'translateY(-4px)' }
@@ -125,8 +125,8 @@ const AdminApplicationsPage = () => {
                                 <CardContent sx={{ p: 3 }}>
                                     {/* Header */}
                                     <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
-                                        <Avatar 
-                                            src={photoUrls[app.uuid]} 
+                                        <Avatar
+                                            src={photoUrls[app.uuid]}
                                             sx={{ width: 60, height: 60 }}
                                         >
                                             {app.studentName?.[0]?.toUpperCase()}
@@ -139,8 +139,8 @@ const AdminApplicationsPage = () => {
                                                 {app.uuid}
                                             </Typography>
                                         </Box>
-                                        <Chip 
-                                            label={app.status} 
+                                        <Chip
+                                            label={app.status}
                                             color={getStatusColor(app.status) as any}
                                             size="small"
                                         />
@@ -205,8 +205,8 @@ const AdminApplicationsPage = () => {
 
                                     {app.status !== 'pending' && (
                                         <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center', display: 'block' }}>
-                                            {app.status === 'approved' ? `Approved on ${new Date(app.approvedAt).toLocaleDateString()}` : 
-                                             app.status === 'rejected' ? `Rejected on ${new Date(app.rejectedAt).toLocaleDateString()}` : ''}
+                                            {app.status === 'approved' ? `Approved on ${new Date(app.approvedAt).toLocaleDateString()}` :
+                                                app.status === 'rejected' ? `Rejected on ${new Date(app.rejectedAt).toLocaleDateString()}` : ''}
                                         </Typography>
                                     )}
                                 </CardContent>

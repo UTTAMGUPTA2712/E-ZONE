@@ -7,7 +7,7 @@ import { studentAdmissionFields, loginFormFields, forgotPasswordFields } from 's
 import { SignUp, ForgotPassword } from 'src/store';
 import { indiaStates } from 'src/libs/india';
 import { SubmitApplication } from 'src/store/application';
-import { generateFileName, SaveFile } from 'src/utils';
+import { generateFileName } from 'src/utils';
 
 import './Register.styles.scss';
 
@@ -20,7 +20,7 @@ const RegisterPage = () => {
   const [signUpForm, setSignUpForm] = useState({});
   const [applicationForm, setApplicationForm] = useState({});
   const [forgotPasswordForm, setForgotPasswordForm] = useState({});
-  const [attachedPhotos, setAttachedPhotos] = useState<File[]>([]);
+  const [attachedPhotos, setAttachedPhotos] = useState<string[]>([]);
   const showNotification = useNotification();
   const dispatch = useAppDispatch();
   const router = useRouter();
@@ -67,15 +67,11 @@ const RegisterPage = () => {
         throw new Error('Please upload a photo');
       }
 
-      // Compress and upload photo
-      const photo = attachedPhotos[0];
-      // TODO: Add client-side image compression here if needed using a browser-compatible library
-      const fileName = generateFileName(photo.name, formdata.email);
-      await SaveFile(`applications/${fileName}`, photo);
-
+      // Use base64 string directly
+      const photoBase64 = attachedPhotos[0];
       const applicationData = {
         ...formdata,
-        photo: `applications/${fileName}`
+        photo: photoBase64
       };
 
       const result = await dispatch(SubmitApplication(applicationData));
