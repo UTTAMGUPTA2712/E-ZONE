@@ -7,7 +7,7 @@ import { studentAdmissionFields, loginFormFields, forgotPasswordFields } from 's
 import { SignUp, ForgotPassword } from 'src/store';
 import { indiaStates } from 'src/libs/india';
 import { SubmitApplication } from 'src/store/application';
-import { compressImage, generateFileName, SaveFile } from 'src/utils';
+import { generateFileName, SaveFile } from 'src/utils';
 
 import './Register.styles.scss';
 
@@ -43,7 +43,7 @@ const RegisterPage = () => {
       if (formdata.password !== formdata.confirmPassword) {
         throw new Error('Passwords do not match!');
       }
-      
+
       const result = await dispatch(SignUp(formdata));
       if (SignUp.rejected.match(result)) {
         throw new Error(result.payload as string);
@@ -62,19 +62,16 @@ const RegisterPage = () => {
   const handleApplicationSubmit = async (formdata: any) => {
     try {
       setLoading(true);
-      
+
       if (attachedPhotos.length === 0) {
         throw new Error('Please upload a photo');
       }
 
       // Compress and upload photo
       const photo = attachedPhotos[0];
-      const compressedImage = await compressImage(photo);
+      // TODO: Add client-side image compression here if needed using a browser-compatible library
       const fileName = generateFileName(photo.name, formdata.email);
-      
-      // Convert buffer to File for upload
-      const compressedFile = new File([compressedImage], fileName, { type: 'image/jpeg' });
-      await SaveFile(`applications/${fileName}`, compressedFile);
+      await SaveFile(`applications/${fileName}`, photo);
 
       const applicationData = {
         ...formdata,
@@ -137,10 +134,10 @@ const RegisterPage = () => {
           <Typography textAlign="center" variant="h4" color="primary" gutterBottom sx={{ mb: 3 }}>
             Join EduCenter Academy
           </Typography>
-          
-          <Tabs 
-            value={tabValue} 
-            onChange={(e, newValue) => setTabValue(newValue)} 
+
+          <Tabs
+            value={tabValue}
+            onChange={(e, newValue) => setTabValue(newValue)}
             centered
             sx={{ mb: 3 }}
           >

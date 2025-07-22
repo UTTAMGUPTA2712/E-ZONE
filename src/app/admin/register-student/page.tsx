@@ -6,7 +6,7 @@ import { useAppDispatch, useNotification } from 'src/hooks';
 import { studentAdmissionFields } from 'src/libs';
 import { AdminSubmitApplication } from 'src/store/application';
 import { indiaStates } from 'src/libs/india';
-import { compressImage, generateFileName, SaveFile } from 'src/utils';
+import { generateFileName, SaveFile } from 'src/utils';
 import { School } from '@mui/icons-material';
 
 const AdminRegisterStudentPage = () => {
@@ -31,19 +31,16 @@ const AdminRegisterStudentPage = () => {
     const handleSubmit = async (data: any) => {
         try {
             setLoading(true);
-            
+
             if (attachedPhotos.length === 0) {
                 throw new Error('Please upload a photo');
             }
 
             // Compress and upload photo
             const photo = attachedPhotos[0];
-            const compressedImage = await compressImage(photo);
+            // TODO: Add client-side image compression here if needed using a browser-compatible library
             const fileName = generateFileName(photo.name, data.email);
-            
-            // Convert buffer to File for upload
-            const compressedFile = new File([compressedImage], fileName, { type: 'image/jpeg' });
-            await SaveFile(`applications/${fileName}`, compressedFile);
+            await SaveFile(`applications/${fileName}`, photo);
 
             const applicationData = {
                 ...data,

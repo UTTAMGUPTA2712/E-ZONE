@@ -16,7 +16,7 @@ interface FormHandle {
 }
 
 enum UserRole {
-    Admin = 'admin',
+    Admin = process.env.NEXT_PUBLIC_ADMIN_KEY,
     User = 'user',
     Student = 'student'
 }
