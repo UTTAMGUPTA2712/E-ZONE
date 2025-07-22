@@ -45,34 +45,119 @@ export const courseFields: FormFieldType[] = [
 export const studentAdmissionFields: FormFieldType[] = [
     {
         type: 'text',
-        name: 'name',
-        label: 'Full Name',
+        name: 'studentName',
+        label: 'Student Name',
         validation: {
-            required: 'Name is required',
+            required: 'Student name is required',
         }
     },
     {
-        type: 'password',
-        name: 'password',
-        label: 'Password',
+        type: 'text',
+        name: 'fatherName',
+        label: 'Father Name',
         validation: {
-            required: 'Password is required',
-            minLength: {
-                value: 8,
-                message: 'Password must be at least 8 characters'
-            },
+            required: 'Father name is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'motherName',
+        label: 'Mother Name',
+        validation: {
+            required: 'Mother name is required',
+        }
+    },
+    {
+        type: 'date',
+        name: 'dob',
+        label: 'Date of Birth',
+        validation: {
+            required: 'Date of birth is required',
+        }
+    },
+    {
+        type: 'select',
+        name: 'gender',
+        label: 'Gender',
+        option: [
+            { value: 'male', label: 'Male' },
+            { value: 'female', label: 'Female' },
+            { value: 'other', label: 'Other' }
+        ],
+        validation: {
+            required: 'Gender is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'qualification',
+        label: 'Qualification',
+        validation: {
+            required: 'Qualification is required',
+        }
+    },
+    {
+        type: 'select',
+        name: 'category',
+        label: 'Category',
+        option: [
+            { value: 'general', label: 'General' },
+            { value: 'obc', label: 'OBC' },
+            { value: 'sc', label: 'SC' },
+            { value: 'st', label: 'ST' },
+            { value: 'ews', label: 'EWS' }
+        ],
+        validation: {
+            required: 'Category is required',
+        }
+    },
+    {
+        type: 'select',
+        name: 'state',
+        label: 'State',
+        option: [], // Will be populated from indiaStates
+        validation: {
+            required: 'State is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'district',
+        label: 'District',
+        validation: {
+            required: 'District is required',
+        }
+    },
+    {
+        type: 'textarea',
+        name: 'address',
+        label: 'Address',
+        validation: {
+            required: 'Address is required',
+        }
+    },
+    {
+        type: 'text',
+        name: 'pincode',
+        label: 'Pincode',
+        validation: {
+            required: 'Pincode is required',
             pattern: {
-                value: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/,
-                message: 'Password must contain at least one letter and one number'
+                value: /^[1-9][0-9]{5}$/,
+                message: 'Invalid pincode format'
             }
         }
     },
     {
-        type: 'password',
-        name: 'confirmPassword',
-        label: 'Confirm Password',
+        type: 'tel',
+        name: 'phone',
+        label: 'Phone Number',
         validation: {
-            required: 'Please confirm your password',
+            required: 'Phone number is required',
+            pattern: {
+                value: /^[6-9]\d{9}$/,
+                message: 'Invalid phone number format'
+            }
         }
     },
     {
@@ -87,6 +172,29 @@ export const studentAdmissionFields: FormFieldType[] = [
             }
         }
     },
+    {
+        type: 'file',
+        name: 'photo',
+        label: 'Photo',
+        validation: {
+            required: 'Photo is required',
+        }
+    }
+];
+
+export const forgotPasswordFields: FormFieldType[] = [
+    {
+        type: 'text',
+        name: 'email',
+        label: 'Email',
+        validation: {
+            required: 'Email is required',
+            pattern: {
+                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/,
+                message: 'Invalid email address'
+            }
+        }
+    }
 ];
 
 export const quizFields: FormFieldType[] = [

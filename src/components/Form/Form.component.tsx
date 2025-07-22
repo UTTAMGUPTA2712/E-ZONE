@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { Box, Button, SxProps, Theme } from '@mui/material';
 import InputComponent from './Input/Input.component';
 import SelectComponent from './Select/Select';
+import { FileInput } from './FileInput/FileInput';
 
 import './Form.styles.scss';
 
@@ -52,6 +53,8 @@ export const FormComponent = forwardRef((props: FormComponentType, ref) => {
             case 'text': case 'textarea': case 'password': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { ...field.validation })} /></Fragment>;
             case 'number': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { valueAsNumber: true, ...field.validation })} /></Fragment>;
             case 'date': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { valueAsDate: true, ...field.validation })} /></Fragment>;
+            case 'textarea': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { ...field.validation })} /></Fragment>;
+            case 'tel': return <Fragment key={field.name}><InputComponent inputType={field.type} error={errors[field.name]} name={field.name} label={field.label} register={register(field.name, { ...field.validation })} /></Fragment>;
             case 'select': case 'multiselect': {
               if (!field.option || field.option?.length === 0) return null;
               return (
@@ -60,7 +63,7 @@ export const FormComponent = forwardRef((props: FormComponentType, ref) => {
                 </Fragment>
               );
             }
-            // case 'file': return <Fragment key={field.name}><FileInput shape="circular" multiple={false} /></Fragment>;
+            case 'file': return <Fragment key={field.name}><FileInput name={field.name} label={field.label} error={errors[field.name]} register={register(field.name, { ...field.validation })} /></Fragment>;
             default: return null;
           }
         })

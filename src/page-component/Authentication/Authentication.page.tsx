@@ -15,7 +15,7 @@ import { TypeWriterEffectComponent } from 'src/components/TypeWriterEffect/TypeW
 const AuthenticationPage = () => {
   const user = useAppSelector((state) => state.auth.user);
   const error = useAppSelector((state) => state.auth.error);
-  const [loading, setLoading] = useState(false);
+  const loading = useAppSelector((state) => state.auth.loading);
   const [formData, setFormData] = useState({});
   const showNotification = useNotification();
   const searchParams = useSearchParams();
@@ -25,12 +25,10 @@ const AuthenticationPage = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const handleForm = async (formdata: any) => {
-    setLoading(true);
     await dispatch(Login(formdata));
-    setLoading(false);
   };
+  
   const handleLogin = async () => {
-    setLoading(true);
     try {
       const data = await GoogleLogin();
       dispatch(logUser(data));
@@ -39,17 +37,18 @@ const AuthenticationPage = () => {
       console.log('err: ', err);
       showNotification('Login Failed', 'error');
     }
-    setLoading(false);
   };
+  
   useEffect(() => { if (error) { showNotification(error, 'error'); dispatch(clearError()); } }, [error]);
+  
   useEffect(() => {
     if (user) {
       if (user.role === 'admin') {
         router.replace('/admin');
-      } else if (user.role === 'user') {
-        router.replace('/student');
+      } else if (user.role === 'student') {
+        router.replace('/courses');
       } else {
-        router.replace('/');
+        router.replace('/profile');
       }
     }
   }, [user, router]);

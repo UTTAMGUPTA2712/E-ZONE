@@ -7,6 +7,7 @@ import authReducer from './auth/auth.slice';
 import coursesReducer from './courses/course.slice';
 import appReducer from './app/app.slice';
 import registerReducer from './register/register.slice';
+import applicationReducer from './application/application.slice';
 import quizReducer from './quiz/quiz.slice';
 import enrollmentReducer from './enrollment/enrollment.slice';
 
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   courses: coursesReducer,
   app: appReducer,
   register: registerReducer,
+  application: applicationReducer,
   quiz: quizReducer,
   enrollment: enrollmentReducer,
 });

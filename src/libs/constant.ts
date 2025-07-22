@@ -2,6 +2,7 @@ export const database = {
     user: 'user',
     index: 'index',
     register: 'register',
+    application: 'application',
     course: 'course',
     quiz: 'quiz',
     question: 'question',
@@ -11,6 +12,7 @@ export const database = {
 
 export const indexDbKeys = {
     register: 'registerIndex',
+    application: 'applicationIndex',
     course: 'courseIndex',
     quiz: 'quizIndex',
     question: 'questionIndex',

@@ -1,6 +1,6 @@
 import { Box, Grid, Paper, Typography, Button } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { School, Quiz, Group, AssignmentInd } from '@mui/icons-material';
+import { School, Quiz, Group, AssignmentInd, PersonAdd } from '@mui/icons-material';
 
 const AdminDashboard = () => {
   const router = useRouter();
@@ -28,6 +28,12 @@ const AdminDashboard = () => {
       description: 'Review and approve student applications.',
       icon: <AssignmentInd fontSize="large" color="primary" />,
       href: '/admin/applications',
+    },
+    {
+      title: 'Register Student',
+      description: 'Register a new student application manually.',
+      icon: <PersonAdd fontSize="large" color="primary" />,
+      href: '/admin/register-student',
     },
   ];
 
