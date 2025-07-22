@@ -213,42 +213,4 @@ const AdminApplicationsPage = () => {
     );
 };
 
-export default AdminApplicationsPage;
-
-                ) : (
-                    pendingApplications.map((app) => (
-                        <Box key={app.id} sx={{ mb: 2, p: 2, border: '1px solid #eee', borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <Box>
-                                <Typography variant="subtitle1">User: {app.email}</Typography>
-                                <Typography variant="subtitle2">Name: {app.fullName}</Typography>
-                                <Typography variant="body2">Phone: {app.phone}</Typography>
-                                <Typography variant="body2">Address: {app.address}</Typography>
-                                <Typography variant="body2">Education: {app.education}</Typography>
-                            </Box>
-                            <Box>
-                                <IconButton color="success" onClick={async () => {
-                                    const userDocRef = doc(db, 'user', app.email);
-                                    await updateDoc(userDocRef, { role: UserRole.Student, applicationStatus: 'approved' });
-                                    setPendingApplications(pendingApplications.filter(u => u.id !== app.id));
-                                    showNotification('Student application approved!', 'success');
-                                }}>
-                                    <Add />
-                                </IconButton>
-                                <IconButton color="error" onClick={async () => {
-                                    const userDocRef = doc(db, 'user', app.email);
-                                    await updateDoc(userDocRef, { applicationStatus: 'rejected' });
-                                    setPendingApplications(pendingApplications.filter(u => u.id !== app.id));
-                                    showNotification('Student application rejected.', 'info');
-                                }}>
-                                    <Refresh />
-                                </IconButton>
-                            </Box>
-                        </Box>
-                    ))
-                )}
-            </Box>
-        </Box>
-    );
-};
-
 export default AdminApplicationsPage; 
