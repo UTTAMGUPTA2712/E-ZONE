@@ -14,7 +14,7 @@ export const BaseLayout: FC<BaseLayoutProps> = ({ children }) => (
       sx={{
         flex: 1,
         width: '100%',
-        pt: { xs: '56px', sm: '64px' },
+        pt: { xs: '56px', sm: '64px', md: '70px' },
         display: 'flex',
         flexDirection: 'column',
       }}

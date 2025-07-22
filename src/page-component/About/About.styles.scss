@@ -1,21 +1,9 @@
-.aboutpage {
-    height: 100%;
-    background-color: beige;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+// About page styles are now handled inline with MUI sx prop
+// This file can be used for any custom styles if needed in the future
 
-    .container {
-        gap: 25px;
-        padding: 25px;
-        margin-top: auto;
-        margin-bottom: auto;
-        margin-left: 30px;
-        margin-right: 30px;
-        width: 100%;
-        max-width: 1000px;
-        min-height: 600px;
-        background-color: wheat;
-        display: flex;
-    }
+.about-hero {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
 }

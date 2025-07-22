@@ -1,4 +1,4 @@
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography, Container, Paper, useTheme, useMediaQuery } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormComponent, Loader } from 'src/components';
@@ -8,7 +8,7 @@ import { clearError, Login, logUser } from 'src/store';
 import { GoogleLogin, SaveFile, SetDocument } from 'src/utils';
 
 import './Authentication.styles.scss';
-import { Google } from '@mui/icons-material';
+import { Google, School } from '@mui/icons-material';
 import Image from 'next/image';
 import { TypeWriterEffectComponent } from 'src/components/TypeWriterEffect/TypeWriterEffect';
 
@@ -21,6 +21,9 @@ const AuthenticationPage = () => {
   const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   const handleForm = async (formdata: any) => {
     setLoading(true);
     await dispatch(Login(formdata));
@@ -52,27 +55,115 @@ const AuthenticationPage = () => {
   }, [user, router]);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: '100vh', justifyContent: 'center', background: '#f7f9fa' }}>
+    <Box sx={{ 
+      minHeight: '100vh', 
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      display: 'flex',
+      alignItems: 'center',
+      py: { xs: 2, md: 4 }
+    }}>
       {loading && <Loader />}
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
-        <Image src="/logo192.png" alt="Logo" width={64} height={64} style={{ marginBottom: 12 }} />
-        <TypeWriterEffectComponent text={["Welcome to E-ZONE!", "Empowering Digital Learning."]} />
-        <Typography variant="h5" sx={{ mt: 2, fontWeight: 700 }}>Sign in to your account</Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2, textAlign: 'center' }}>
-          Access your courses, track progress, and more.
-        </Typography>
-      </Box>
-      <Stack gap={2} sx={{ maxWidth: '400px', width: '100%', background: '#fff', p: 4, borderRadius: 3, boxShadow: 2 }}>
-        <FormComponent className="form-wrapper" buttonText="Login" buttonFullwidth fields={loginFormFields} formData={formData} setformData={(data) => { setFormData(data); handleForm(data); }} />
-        <Button className="google-button" fullWidth onClick={handleLogin} sx={{ mb: 1 }}>
-          <Image src="/logo192.png" alt="Google" width={24} height={24} style={{ marginRight: 8, borderRadius: '50%' }} />
-          Login with Google
-          <Google fontSize="small" style={{ marginLeft: 8 }} />
-        </Button>
-        <Typography variant="body2" sx={{ textAlign: 'right' }}>
-          <a href="#" style={{ color: '#4285F4', textDecoration: 'none' }}>Forgot Password?</a>
-        </Typography>
-      </Stack>
+      <Container maxWidth="sm">
+        <Paper 
+          elevation={24}
+          sx={{ 
+            p: { xs: 3, md: 5 }, 
+            borderRadius: 4,
+            background: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)'
+          }}
+        >
+          {/* Header */}
+          <Box sx={{ textAlign: 'center', mb: 4 }}>
+            <Box sx={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              width: 80, 
+              height: 80, 
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              mb: 2
+            }}>
+              <School sx={{ fontSize: 40, color: 'white' }} />
+            </Box>
+            <Typography variant={isMobile ? "h5" : "h4"} sx={{ fontWeight: 700, mb: 1 }}>
+              Welcome Back
+            </Typography>
+            <TypeWriterEffectComponent text={["EduCenter Academy", "Your Learning Journey Continues"]} />
+            <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2 }}>
+              Sign in to access your courses and track your progress
+            </Typography>
+          </Box>
+
+          {/* Login Form */}
+          <Stack spacing={3}>
+            <FormComponent 
+              className="form-wrapper" 
+              buttonText="Sign In" 
+              buttonFullwidth 
+              fields={loginFormFields} 
+              formData={formData} 
+              setformData={(data) => { setFormData(data); handleForm(data); }} 
+            />
+            
+            <Box sx={{ position: 'relative', textAlign: 'center' }}>
+              <Typography variant="body2" sx={{ 
+                color: 'text.secondary',
+                backgroundColor: 'white',
+                px: 2,
+                position: 'relative',
+                zIndex: 1
+              }}>
+                or continue with
+              </Typography>
+              <Box sx={{ 
+                position: 'absolute',
+                top: '50%',
+                left: 0,
+                right: 0,
+                height: '1px',
+                backgroundColor: 'divider',
+                zIndex: 0
+              }} />
+            </Box>
+
+            <Button 
+              fullWidth 
+              onClick={handleLogin}
+              variant="outlined"
+              size="large"
+              sx={{ 
+                borderColor: '#4285F4',
+                color: '#4285F4',
+                py: 1.5,
+                '&:hover': {
+                  backgroundColor: '#4285F4',
+                  color: 'white',
+                  borderColor: '#4285F4'
+                }
+              }}
+            >
+              <Google sx={{ mr: 1 }} />
+              Continue with Google
+            </Button>
+
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+              <Typography variant="body2" color="text.secondary">
+                Don't have an account?{' '}
+                <Button 
+                  variant="text" 
+                  onClick={() => router.push('/register')}
+                  sx={{ textTransform: 'none', p: 0, minWidth: 'auto', fontWeight: 600 }}
+                >
+                  Sign up here
+                </Button>
+              </Typography>
+            </Box>
+          </Stack>
+        </Paper>
+      </Container>
     </Box>
   );
 };
