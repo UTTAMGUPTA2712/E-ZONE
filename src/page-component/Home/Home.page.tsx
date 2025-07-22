@@ -223,7 +223,7 @@ const HomePage = () => {
               Get Started
             </Button>
           </Stack>
-        </Typography>
+        </Box>
       </Container>
     </Box>
   );
