@@ -1,7 +1,8 @@
+"use client";
 import { Box, Stack, Typography, Container, Grid, Card, CardContent, Button, useTheme, useMediaQuery } from '@mui/material';
 import { Carousal } from 'src/components';
 import { School, Quiz, EmojiEvents, Group } from '@mui/icons-material';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import './Home.styles.scss';
 
 const HomePage = () => {
